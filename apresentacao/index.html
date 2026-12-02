@@ -2,158 +2,54 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1630">
-<title>Apresentação · POC 02</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1a">
+<title>Apresentação sincronizada · V3</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1630;--panel:#173b63;--accent:#65e4cd;--muted:#a8b9d0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f4f8ff}
-#app{display:grid;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;width:100%;overflow:hidden}
-#presentation{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));overflow:auto;background:radial-gradient(ellipse at 50% 75%,#183655,var(--bg) 72%)}
-#diagnostic{position:relative;z-index:1;align-self:flex-start;max-width:100%;width:280px;padding:12px 14px;background:#11233e;border:1px solid #334d6c;border-radius:12px;font-size:12px;line-height:1.4;box-shadow:0 4px 15px #0002}
-.diagnostic-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#fullscreen-toggle{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #476888;border-radius:8px;background:#173b63;color:#f4f8ff;cursor:pointer;touch-action:manipulation}
-#fullscreen-toggle svg{width:20px;height:20px}
-#fullscreen-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#fullscreen-toggle:disabled{opacity:.45;cursor:not-allowed}
-#fullscreen-message{margin:7px 0 0;color:#fbd38d;font-size:11px}
-.eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:650}
-#orientation{display:block;margin:4px 0 7px;color:var(--accent);font-size:19px;line-height:1.1}
-dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline}
-dt{color:var(--muted)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
-.note{margin:7px 0 0;color:var(--muted);font-size:10px}
-#stage{flex:1;min-height:0;display:grid;place-content:center;text-align:center;padding:12px}
-#stage h1{font-size:clamp(16px,3vw,30px);letter-spacing:.02em;margin:0 0 6px}
-#stage p{margin:0;color:var(--muted);font-size:12px}
-#avatar-panel{display:none;min-width:0;min-height:0;overflow:auto;background:var(--panel);border-left:1px solid #ffffff25;padding:calc(10px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) 8px;text-align:center;align-content:center}
-.avatar-symbol{width:clamp(32px,12vmin,76px);height:auto;display:block;margin:0 auto 8px;color:#9ccfff}
-#avatar-panel h2{font-size:clamp(12px,2.5vw,18px);margin:0 0 5px;overflow-wrap:anywhere}
-#avatar-panel p{font-size:11px;color:#c0dbf5;margin:0;overflow-wrap:anywhere}
-#fab{position:fixed;z-index:3;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border:0;border-radius:50%;background:#2877cb;color:white;display:grid;place-items:center;cursor:pointer}
-#fab svg{width:28px;height:28px}
-#fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-#avatar-popover{position:fixed;z-index:2;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);background:var(--panel);padding:14px;border-radius:12px;font-size:13px;box-shadow:0 4px 20px #0004}
+:root{font-family:system-ui,sans-serif;color-scheme:dark;background:#080e1a;color:#eef4ff}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}
+#app{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;background:#080e1a;overflow:hidden}
+header{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 8px calc(12px + env(safe-area-inset-left,0px));background:#11233e;border-bottom:1px solid #30425a}
+h1{margin:0;font-size:13px;color:#e2c17f;letter-spacing:.05em}
+#metrics,#status{font-size:11px;color:#b2c2d8;font-variant-numeric:tabular-nums}
+#status[data-error=true]{color:#f6bf76}
+#stage{flex:1;min-height:0;min-width:0;position:relative;display:grid;place-items:center;overflow:hidden;background:#03060c}
+#slide{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none;grid-area:1/1}
+#placeholder{grid-area:1/1;text-align:center;padding:16px;color:#b2c2d8}
 [hidden]{display:none!important}
-@media (orientation:landscape){
- #app{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
- #presentation{padding-right:12px}
- #avatar-panel{display:grid}
- #fab,#avatar-popover{display:none!important}
-}
-@media (max-height:280px){#stage{place-content:start center;min-height:50px}}
-</style>
-</head>
-<body>
-<div id="app">
- <main id="presentation">
-  <section id="diagnostic" aria-label="Diagnóstico de tela">
-   <div class="diagnostic-header">
-    <span class="eyebrow">Diagnóstico em tempo real · V02</span>
-    <button id="fullscreen-toggle" type="button" aria-label="Entrar em tela cheia" title="Entrar em tela cheia" aria-pressed="false">
-     <svg id="fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg>
-     <svg id="fullscreen-exit-icon" hidden viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m13-5v3a2 2 0 0 0 2 2h3M3 16h3a2 2 0 0 1 2 2v3m8 0v-3a2 2 0 0 1 2-2h3"/></svg>
-    </button>
-   </div>
-   <strong id="orientation">—</strong>
-   <dl>
-    <dt>Viewport X (largura)</dt><dd id="vx">—</dd>
-    <dt>Viewport Y (altura)</dt><dd id="vy">—</dd>
-    <dt>Área visível X × Y</dt><dd id="visual">—</dd>
-    <dt>Apresentação X × Y</dt><dd id="content-size">—</dd>
-    <dt>Avatar X × Y</dt><dd id="avatar-size">—</dd>
-    <dt>Divisão horizontal</dt><dd id="split">—</dd>
-    <dt>Modo de exibição</dt><dd id="fullscreen-status">—</dd>
-   </dl>
-   <p class="note">Medidas em pixels CSS · atualização automática.</p>
-   <p id="fullscreen-message" role="status" hidden></p>
-  </section>
-  <div id="stage"><div><h1>Área de apresentação</h1><p id="stage-info">—</p></div></div>
- </main>
- <aside id="avatar-panel" aria-label="Painel do avatar">
-  <div>
-   <svg class="avatar-symbol" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="15" r="8"/><path d="M8 43v-5a16 16 0 0 1 32 0v5" stroke-linecap="round"/></svg>
-   <h2>Avatar</h2><p>25% da largura</p><p id="panel-info">—</p>
-  </div>
- </aside>
-</div>
-<button id="fab" type="button" aria-label="Abrir opções do avatar" aria-expanded="false" aria-controls="avatar-popover"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="15" r="8"/><path d="M8 43v-5a16 16 0 0 1 32 0v5" stroke-linecap="round"/></svg></button>
-<div id="avatar-popover" hidden>Avatar · opções futuras</div>
+button,a{color:#ecf6ff}button{cursor:pointer;border:1px solid #41617f;border-radius:9px;background:#193653;padding:8px 12px;font:inherit;font-size:12px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #65e4cd;outline-offset:2px}
+#toggle{position:absolute;z-index:5;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;background:#11233edb}
+#toggle svg{width:20px;height:20px}
+#app.full header{display:none}#app.full #toggle{opacity:0;transition:opacity .2s}#app.full.controls #toggle,#app.full #toggle:focus-visible{opacity:1}
+#app.full #stage{padding:0}
+#notice{position:absolute;bottom:60px;left:12px;max-width:80%;z-index:6;background:#11233e;padding:8px;border-radius:6px;color:#ffd28b;font-size:12px}
+@media(max-height:380px){header{padding-block:5px}h1{font-size:11px}#metrics,#status{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="app">
+<header><h1>APRESENTAÇÃO · V3</h1><div id="metrics">—</div><div id="status" role="status">Conectando…</div><a href="V2/" style="font-size:11px">Diagnóstico V2</a></header>
+<main id="stage" aria-label="Slide atual; toque para alternar a tela cheia"><img id="slide" alt="" hidden><div id="placeholder">Carregando apresentação…</div></main>
+<button id="toggle" type="button" aria-label="Entrar em tela cheia" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="fs-path" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span id="toggle-label">Tela cheia</span></button>
+<div id="notice" role="status" hidden></div></div>
 <script>
-(() => {
- 'use strict';
- const $=id=>document.getElementById(id);
- const app=$('app'), presentation=$('presentation'), panel=$('avatar-panel'), fab=$('fab'), pop=$('avatar-popover');
- const landscape=window.matchMedia('(orientation: landscape)');
- const fmt=n=>String(Math.round(n*100)/100);
- const size=(w,h)=>fmt(w)+' × '+fmt(h)+' px';
- const root=document.documentElement, fullscreenButton=$('fullscreen-toggle'), fullscreenMessage=$('fullscreen-message');
- const requestFull=root.requestFullscreen||root.webkitRequestFullscreen;
- const exitFull=document.exitFullscreen||document.webkitExitFullscreen;
- const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
- const fullSupported=()=>typeof requestFull==='function'&&typeof exitFull==='function'&&((root.requestFullscreen?document.fullscreenEnabled:document.webkitFullscreenEnabled)!==false);
- let fullPending=false;
- function showFullscreenMessage(message){fullscreenMessage.textContent=message;fullscreenMessage.hidden=!message}
- function syncFullscreen(){
-  const active=isFull(), supported=fullSupported(), label=active?'Sair da tela cheia':'Entrar em tela cheia';
-  fullscreenButton.disabled=fullPending||(!active&&!supported);
-  fullscreenButton.setAttribute('aria-pressed',String(active));
-  fullscreenButton.setAttribute('aria-label',label);
-  fullscreenButton.title=label;
-  $('fullscreen-enter-icon').toggleAttribute('hidden',active);
-  $('fullscreen-exit-icon').toggleAttribute('hidden',!active);
-  $('fullscreen-status').textContent=active?'Tela cheia':supported?'Normal':'Indisponível';
- }
- async function toggleFullscreen(){
-  if(fullPending)return;
-  const active=isFull();
-  if(!active&&!fullSupported()){showFullscreenMessage('Tela cheia não disponível neste navegador.');return}
-  fullPending=true;syncFullscreen();showFullscreenMessage('');
-  try{
-   if(active)await exitFull.call(document);
-   else await requestFull.call(root);
-  }catch(error){
-   showFullscreenMessage('Não foi possível alterar a tela cheia neste navegador.');
-  }finally{
-   fullPending=false;syncFullscreen();schedule();
-  }
- }
- function onFullscreenChange(){showFullscreenMessage('');syncFullscreen();schedule()}
- function onFullscreenError(){showFullscreenMessage('Tela cheia bloqueada ou não disponível.');syncFullscreen();schedule()}
- let frame=0;
- function closeAvatar(){pop.hidden=true;fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','Abrir opções do avatar')}
- function update(){
-  frame=0;
-  const a=app.getBoundingClientRect(), p=presentation.getBoundingClientRect(), q=panel.getBoundingClientRect(), v=window.visualViewport;
-  const horizontal=landscape.matches;
-  $('orientation').textContent=horizontal?'PAISAGEM · Landscape':'RETRATO · Portrait';
-  $('vx').textContent=fmt(a.width)+' px';
-  $('vy').textContent=fmt(a.height)+' px';
-  $('visual').textContent=size(v?v.width:a.width,v?v.height:a.height);
-  $('content-size').textContent=size(p.width,p.height);
-  $('avatar-size').textContent=horizontal?size(q.width,q.height):'Botão 56 × 56 px';
-  $('split').textContent=horizontal?'75% / 25%':'100% / FAB';
-  $('stage-info').textContent=(horizontal?'75%':'100%')+' · '+size(p.width,p.height);
-  $('panel-info').textContent=horizontal?size(q.width,q.height):'';
-  if(horizontal)closeAvatar();
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(update)}
- fullscreenButton.addEventListener('click',toggleFullscreen);
- document.addEventListener('fullscreenchange',onFullscreenChange);
- document.addEventListener('webkitfullscreenchange',onFullscreenChange);
- document.addEventListener('fullscreenerror',onFullscreenError);
- document.addEventListener('webkitfullscreenerror',onFullscreenError);
- window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('orientationchange',schedule,{passive:true});
- if(landscape.addEventListener)landscape.addEventListener('change',schedule);else if(landscape.addListener)landscape.addListener(schedule);
- if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
- if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);observer.observe(app);observer.observe(presentation);observer.observe(panel)}
- fab.addEventListener('click',()=>{const open=pop.hidden;pop.hidden=!open;fab.setAttribute('aria-expanded',String(open));fab.setAttribute('aria-label',open?'Fechar opções do avatar':'Abrir opções do avatar')});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAvatar()});
- syncFullscreen();
- if(!fullSupported()&&!isFull())showFullscreenMessage('Tela cheia não disponível neste navegador.');
- update();
+(()=>{'use strict';
+const $=id=>document.getElementById(id),app=$('app'),stage=$('stage'),img=$('slide'),root=document.documentElement;
+const interval=5000,timeout=4500,control=new URL('apresentar.txt',location.href);
+let current=0,busy=false,timer=0,hideTimer=0,lastSuccess=0,soft=false;
+const actualFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const full=()=>actualFull()||soft;
+function dimensions(){const v=window.visualViewport,a=app.getBoundingClientRect(),s=stage.getBoundingClientRect(),round=n=>Math.round(n);$('metrics').textContent=(a.width>=a.height?'Paisagem':'Retrato')+' · '+round(a.width)+' × '+round(a.height)+' CSS px · área visível '+round(v?v.width:a.width)+' × '+round(v?v.height:a.height)+' · slide '+round(s.width)+' × '+round(s.height)+' · DPR '+devicePixelRatio}
+function setStatus(message,error=false){$('status').textContent=message;$('status').dataset.error=String(error)}
+function showControls(){app.classList.add('controls');clearTimeout(hideTimer);if(full())hideTimer=setTimeout(()=>app.classList.remove('controls'),2400)}
+function syncFull(){app.classList.toggle('full',full());$('toggle').setAttribute('aria-pressed',String(full()));$('toggle').setAttribute('aria-label',full()?'Sair da tela cheia':'Entrar em tela cheia');$('toggle-label').textContent=full()?'Sair':'Tela cheia';$('fs-path').setAttribute('d',full()?'M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5':'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5');showControls();requestAnimationFrame(dimensions)}
+async function toggle(){try{if(actualFull()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(soft){soft=false}else{const request=root.requestFullscreen||root.webkitRequestFullscreen;if(request){try{await request.call(root)}catch{soft=true}}else soft=true}}catch{soft=false}syncFull();$('notice').hidden=!soft;$('notice').textContent=soft?'Modo imersivo: o navegador mantém suas próprias barras.':''}
+$('toggle').addEventListener('click',e=>{e.stopPropagation();toggle()});stage.addEventListener('click',toggle);document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&soft){soft=false;syncFull();$('notice').hidden=true}});
+window.addEventListener('pointermove',showControls,{passive:true});window.addEventListener('resize',dimensions,{passive:true});window.addEventListener('orientationchange',()=>requestAnimationFrame(dimensions),{passive:true});window.visualViewport?.addEventListener('resize',dimensions,{passive:true});if('ResizeObserver'in window)new ResizeObserver(dimensions).observe(stage);
+function preload(url){return new Promise((resolve,reject)=>{const candidate=new Image();let finished=false;const limit=setTimeout(()=>end(false),timeout);function end(ok){if(finished)return;finished=true;clearTimeout(limit);candidate.onload=null;candidate.onerror=null;ok?resolve(candidate):reject(new Error('Imagem indisponível'))}candidate.onload=()=>end(candidate.naturalWidth>0);candidate.onerror=()=>end(false);candidate.src=url})}
+async function loadSlide(n){const base='slides/'+String(n).padStart(3,'0');let next;try{next=await preload(base+'.png')}catch{next=await preload(base+'.svg')}img.src=next.src;img.alt='Slide '+n;img.hidden=false;$('placeholder').hidden=true;current=n;dimensions()}
+async function poll(){if(busy)return;busy=true;const abort=new AbortController(),limit=setTimeout(()=>abort.abort(),timeout);try{const url=new URL(control);url.searchParams.set('t',String(Date.now()));const response=await fetch(url,{cache:'no-store',signal:abort.signal});if(!response.ok)throw Error('HTTP '+response.status);const raw=(await response.text()).trim();if(!/^[0-9]{1,4}$/.test(raw))throw Error('Controle inválido');const n=Number(raw);if(n<1||n>9999)throw Error('Slide inválido');if(n!==current)await loadSlide(n);lastSuccess=Date.now();setStatus('Sincronizado · slide '+current+' · '+new Date(lastSuccess).toLocaleTimeString('pt-BR'))}catch(e){setStatus((current?'Mantendo slide '+current:'Aguardando slide')+' · '+(e.name==='AbortError'?'Tempo limite':e.message),true)}finally{clearTimeout(limit);busy=false}}
+function tick(){clearTimeout(timer);poll();timer=setTimeout(tick,interval)}document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});window.addEventListener('online',tick);syncFull();dimensions();tick();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
