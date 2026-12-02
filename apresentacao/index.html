@@ -19,6 +19,7 @@ h1{margin:0;font-size:13px;color:#e2c17f;letter-spacing:.05em}
 [hidden]{display:none!important}
 button,a{color:#ecf6ff}button{cursor:pointer;border:1px solid #41617f;border-radius:9px;background:#193653;padding:8px 12px;font:inherit;font-size:12px;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid #65e4cd;outline-offset:2px}
+#bugReset{flex:0 0 auto;margin-inline-start:auto;padding:5px 9px;font-size:16px;line-height:1.2;min-width:36px;min-height:32px}
 #toggle{position:absolute;z-index:5;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;background:#11233edb}
 #toggle svg{width:20px;height:20px}
 #app.full header{display:none}#app.full #toggle{opacity:0;transition:opacity .2s}#app.full.controls #toggle,#app.full #toggle:focus-visible{opacity:1}
@@ -28,7 +29,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #65e4cd;outline-offset:2p
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div id="app">
-<header><h1>APRESENTAÇÃO · V3</h1><div id="metrics">—</div><div id="status" role="status">Conectando…</div><a href="V2/" style="font-size:11px">Diagnóstico V2</a></header>
+<header><h1>APRESENTAÇÃO · V3</h1><div id="metrics">—</div><div id="status" role="status">Conectando…</div><a href="V2/" style="font-size:11px">Diagnóstico V2</a><button class="bugbtn" id="bugReset" type="button" title="Limpar cache e recarregar (corrigir visual antigo)" aria-label="Limpar cache e recarregar">🐛</button></header>
 <main id="stage" aria-label="Slide atual; toque para alternar a tela cheia"><img id="slide" alt="" hidden><div id="placeholder">Carregando apresentação…</div></main>
 <button id="toggle" type="button" aria-label="Entrar em tela cheia" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="fs-path" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span id="toggle-label">Tela cheia</span></button>
 <div id="notice" role="status" hidden></div></div>
@@ -50,6 +51,38 @@ window.addEventListener('pointermove',showControls,{passive:true});window.addEve
 function preload(url){return new Promise((resolve,reject)=>{const candidate=new Image();let finished=false;const limit=setTimeout(()=>end(false),timeout);function end(ok){if(finished)return;finished=true;clearTimeout(limit);candidate.onload=null;candidate.onerror=null;ok?resolve(candidate):reject(new Error('Imagem indisponível'))}candidate.onload=()=>end(candidate.naturalWidth>0);candidate.onerror=()=>end(false);candidate.src=url})}
 async function loadSlide(n){const base='slides/'+String(n).padStart(3,'0');let next;try{next=await preload(base+'.png')}catch{next=await preload(base+'.svg')}img.src=next.src;img.alt='Slide '+n;img.hidden=false;$('placeholder').hidden=true;current=n;dimensions()}
 async function poll(){if(busy)return;busy=true;const abort=new AbortController(),limit=setTimeout(()=>abort.abort(),timeout);try{const url=new URL(control);url.searchParams.set('t',String(Date.now()));const response=await fetch(url,{cache:'no-store',signal:abort.signal});if(!response.ok)throw Error('HTTP '+response.status);const raw=(await response.text()).trim();if(!/^[0-9]{1,4}$/.test(raw))throw Error('Controle inválido');const n=Number(raw);if(n<1||n>9999)throw Error('Slide inválido');if(n!==current)await loadSlide(n);lastSuccess=Date.now();setStatus('Sincronizado · slide '+current+' · '+new Date(lastSuccess).toLocaleTimeString('pt-BR'))}catch(e){setStatus((current?'Mantendo slide '+current:'Aguardando slide')+' · '+(e.name==='AbortError'?'Tempo limite':e.message),true)}finally{clearTimeout(limit);busy=false}}
+$('bugReset').addEventListener('click', async () => {
+  if (!confirm('Limpar cache, storage e service workers deste site e recarregar?')) return;
+  $('bugReset').disabled = true;
+  setStatus('Limpando cache…');
+  try {
+    console.log('[bugReset] início — SW + caches + storage + IndexedDB');
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) { await r.unregister(); console.log('[bugReset] SW desregistrado:', r.scope); }
+    }
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => { console.log('[bugReset] cache apagado:', k); return caches.delete(k); }));
+    }
+    try { localStorage.clear(); } catch(e) {}
+    try { sessionStorage.clear(); } catch(e) {}
+    if ('indexedDB' in window && typeof indexedDB.databases === 'function') {
+      const dbs = await indexedDB.databases();
+      await Promise.all(dbs.filter(db => typeof db.name === 'string').map(db => new Promise((resolve, reject) => {
+        const request = indexedDB.deleteDatabase(db.name);
+        const deadline = setTimeout(() => reject(new Error('IndexedDB: exclusão pendente de ' + db.name)), 2500);
+        request.onsuccess = () => { clearTimeout(deadline); resolve(); };
+        request.onerror = () => { clearTimeout(deadline); reject(request.error || new Error('IndexedDB: falha ao excluir ' + db.name)); };
+      })));
+    }
+    console.log('[bugReset] limpeza concluída — recarregando sem cache');
+    location.replace(location.pathname + '?v=' + Date.now());
+  } catch (e) {
+    setStatus('Erro ao limpar: ' + e.message + ' — recarregando mesmo assim…', true);
+    setTimeout(() => location.replace(location.pathname + '?v=' + Date.now()), 1500);
+  }
+});
 function tick(){clearTimeout(timer);poll();timer=setTimeout(tick,interval)}document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});window.addEventListener('online',tick);syncFull();dimensions();tick();
 })();
 </script></body></html>
