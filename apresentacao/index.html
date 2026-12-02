@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1630">
-<title>Apresentação · POC 01</title>
+<title>Apresentação · POC 02</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1630;--panel:#173b63;--accent:#65e4cd;--muted:#a8b9d0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -12,6 +12,12 @@ body{margin:0;background:var(--bg);color:#f4f8ff}
 #app{display:grid;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;width:100%;overflow:hidden}
 #presentation{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));overflow:auto;background:radial-gradient(ellipse at 50% 75%,#183655,var(--bg) 72%)}
 #diagnostic{position:relative;z-index:1;align-self:flex-start;max-width:100%;width:280px;padding:12px 14px;background:#11233e;border:1px solid #334d6c;border-radius:12px;font-size:12px;line-height:1.4;box-shadow:0 4px 15px #0002}
+.diagnostic-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#fullscreen-toggle{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #476888;border-radius:8px;background:#173b63;color:#f4f8ff;cursor:pointer;touch-action:manipulation}
+#fullscreen-toggle svg{width:20px;height:20px}
+#fullscreen-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#fullscreen-toggle:disabled{opacity:.45;cursor:not-allowed}
+#fullscreen-message{margin:7px 0 0;color:#fbd38d;font-size:11px}
 .eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:650}
 #orientation{display:block;margin:4px 0 7px;color:var(--accent);font-size:19px;line-height:1.1}
 dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline}
@@ -42,7 +48,13 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-n
 <div id="app">
  <main id="presentation">
   <section id="diagnostic" aria-label="Diagnóstico de tela">
-   <span class="eyebrow">Diagnóstico em tempo real · V01</span>
+   <div class="diagnostic-header">
+    <span class="eyebrow">Diagnóstico em tempo real · V02</span>
+    <button id="fullscreen-toggle" type="button" aria-label="Entrar em tela cheia" title="Entrar em tela cheia" aria-pressed="false">
+     <svg id="fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg>
+     <svg id="fullscreen-exit-icon" hidden viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m13-5v3a2 2 0 0 0 2 2h3M3 16h3a2 2 0 0 1 2 2v3m8 0v-3a2 2 0 0 1 2-2h3"/></svg>
+    </button>
+   </div>
    <strong id="orientation">—</strong>
    <dl>
     <dt>Viewport X (largura)</dt><dd id="vx">—</dd>
@@ -51,8 +63,10 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-n
     <dt>Apresentação X × Y</dt><dd id="content-size">—</dd>
     <dt>Avatar X × Y</dt><dd id="avatar-size">—</dd>
     <dt>Divisão horizontal</dt><dd id="split">—</dd>
+    <dt>Modo de exibição</dt><dd id="fullscreen-status">—</dd>
    </dl>
    <p class="note">Medidas em pixels CSS · atualização automática.</p>
+   <p id="fullscreen-message" role="status" hidden></p>
   </section>
   <div id="stage"><div><h1>Área de apresentação</h1><p id="stage-info">—</p></div></div>
  </main>
@@ -73,6 +87,39 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-n
  const landscape=window.matchMedia('(orientation: landscape)');
  const fmt=n=>String(Math.round(n*100)/100);
  const size=(w,h)=>fmt(w)+' × '+fmt(h)+' px';
+ const root=document.documentElement, fullscreenButton=$('fullscreen-toggle'), fullscreenMessage=$('fullscreen-message');
+ const requestFull=root.requestFullscreen||root.webkitRequestFullscreen;
+ const exitFull=document.exitFullscreen||document.webkitExitFullscreen;
+ const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const fullSupported=()=>typeof requestFull==='function'&&typeof exitFull==='function'&&((root.requestFullscreen?document.fullscreenEnabled:document.webkitFullscreenEnabled)!==false);
+ let fullPending=false;
+ function showFullscreenMessage(message){fullscreenMessage.textContent=message;fullscreenMessage.hidden=!message}
+ function syncFullscreen(){
+  const active=isFull(), supported=fullSupported(), label=active?'Sair da tela cheia':'Entrar em tela cheia';
+  fullscreenButton.disabled=fullPending||(!active&&!supported);
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+  fullscreenButton.setAttribute('aria-label',label);
+  fullscreenButton.title=label;
+  $('fullscreen-enter-icon').toggleAttribute('hidden',active);
+  $('fullscreen-exit-icon').toggleAttribute('hidden',!active);
+  $('fullscreen-status').textContent=active?'Tela cheia':supported?'Normal':'Indisponível';
+ }
+ async function toggleFullscreen(){
+  if(fullPending)return;
+  const active=isFull();
+  if(!active&&!fullSupported()){showFullscreenMessage('Tela cheia não disponível neste navegador.');return}
+  fullPending=true;syncFullscreen();showFullscreenMessage('');
+  try{
+   if(active)await exitFull.call(document);
+   else await requestFull.call(root);
+  }catch(error){
+   showFullscreenMessage('Não foi possível alterar a tela cheia neste navegador.');
+  }finally{
+   fullPending=false;syncFullscreen();schedule();
+  }
+ }
+ function onFullscreenChange(){showFullscreenMessage('');syncFullscreen();schedule()}
+ function onFullscreenError(){showFullscreenMessage('Tela cheia bloqueada ou não disponível.');syncFullscreen();schedule()}
  let frame=0;
  function closeAvatar(){pop.hidden=true;fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','Abrir opções do avatar')}
  function update(){
@@ -91,6 +138,11 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-n
   if(horizontal)closeAvatar();
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+ fullscreenButton.addEventListener('click',toggleFullscreen);
+ document.addEventListener('fullscreenchange',onFullscreenChange);
+ document.addEventListener('webkitfullscreenchange',onFullscreenChange);
+ document.addEventListener('fullscreenerror',onFullscreenError);
+ document.addEventListener('webkitfullscreenerror',onFullscreenError);
  window.addEventListener('resize',schedule,{passive:true});
  window.addEventListener('orientationchange',schedule,{passive:true});
  if(landscape.addEventListener)landscape.addEventListener('change',schedule);else if(landscape.addListener)landscape.addListener(schedule);
@@ -98,6 +150,8 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;font-variant-numeric:tabular-n
  if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);observer.observe(app);observer.observe(presentation);observer.observe(panel)}
  fab.addEventListener('click',()=>{const open=pop.hidden;pop.hidden=!open;fab.setAttribute('aria-expanded',String(open));fab.setAttribute('aria-label',open?'Fechar opções do avatar':'Abrir opções do avatar')});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAvatar()});
+ syncFullscreen();
+ if(!fullSupported()&&!isFull())showFullscreenMessage('Tela cheia não disponível neste navegador.');
  update();
 })();
 </script>
