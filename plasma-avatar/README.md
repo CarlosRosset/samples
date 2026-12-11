@@ -1,202 +1,124 @@
-# Plasma Avatar Engine (PAE)
+# Plasma Avatar Engine (PAE) — componente oficial
 
-Motor visual procedural de avatar conversacional, desenvolvido em colaboração entre Carlos Rosset e Aurora. Versão visual final aprovada em 11/12/2026 (Fluid Swirl).
+Arte Fluid Swirl homologada por Carlos em 11/12/2026. Refatoração estrutural, sem alteração nos shaders GLSL aprovados. Uma única implementação, sem bibliotecas, vídeos, backend ou LLM em execução.
 
-- [Demonstração oficial](https://carlosrosset.com.br/samples/plasma-avatar/?v=final-20261211)
-- [Implementação canônica](./index.html)
-- [Histórico de commits](https://github.com/CarlosRosset/samples/commits/gh-pages/plasma-avatar/)
+- [Avatar puro](https://carlosrosset.com.br/samples/plasma-avatar/)
+- [Studio de configuração](https://carlosrosset.com.br/samples/plasma-avatar/config.html)
 
-## 1. Escopo e estado atual
+## Arquitetura
 
-A implementação vencedora é exclusivamente procedural: HTML, CSS, JavaScript e WebGL 1 / GLSL ES 1.00. Não necessita de imagens, vídeos, texturas externas, bibliotecas, backend, API de IA, chaves ou instalação de pacotes. A cena é renderizada na GPU do navegador.
+| Arquivo | Responsabilidade |
+|---|---|
+| index.html | Avatar isolado, transparente, responsivo e incorporável |
+| config.html | Studio, preview, ajustes por estado, importação/exportação JSON, métricas |
+| plasma-avatar.js | Engine WebGL, shaders, estados, ações, validação, ciclo de vida |
+| plasma-avatar.json | Fonte canônica: seis estados completos, render, transições e áudio |
+| README.md | Contrato de integração |
 
-A aparência e a parametrização foram aprovadas por Carlos. A aprovação visual não constitui certificação de desempenho, compatibilidade entre navegadores, precisão de loop medida ou prontidão como SDK. A implementação atual é uma bancada autônoma, não um módulo com API pública.
+Os dois HTMLs consomem o mesmo módulo ES e JSON. Não duplicar shaders. O código anterior permanece no histórico Git.
 
-A geração anterior de vídeos foi abandonada. Não reintroduzir vídeos, nem recriar páginas de versões antigas. O histórico continua no Git.
+## Uso
 
-## 2. Execução
+Hospedar os cinco arquivos juntos em HTTP(S). Não abrir via file://, porque módulos e fetch podem ser bloqueados. Exemplo local: python3 -m http.server 8080, na pasta pai; abrir /plasma-avatar/ ou /plasma-avatar/config.html.
 
-Abra a demonstração oficial em navegador com WebGL habilitado. Para executar localmente, a partir do diretório que contém a pasta plasma-avatar:
-
-```sh
-python3 -m http.server 8080
-```
-
-Abra http://localhost:8080/plasma-avatar/. Não há processo de build.
-
-Selecione um estado, ajuste os controles, teste a composição em fundo preto, branco, azul ou quadriculado (representação do alpha), pause/retome e use **Copiar parâmetros JSON** para registrar a configuração. Restaurar estado volta ao preset e aos valores compartilhados originais.
-
-A cópia para a área de transferência depende de suporte e permissões do navegador; se falhar, o JSON é mostrado na interface.
-
-## 3. Arquitetura
-
-```mermaid
-flowchart TD
-    A[Presets e controles] --> B[Valores alvo]
-    B --> C[Interpolação exponencial]
-    C --> D[Uniforms GLSL e fase temporal]
-    D --> E[Campo de fluxo e emissão volumétrica]
-    E --> F[Casca óptica, cor e halo]
-    F --> G[Canvas RGBA WebGL]
-```
-
-O renderizador usa um quadrilátero de tela inteira e fragment shader. O volume interno é uma integração front-to-back de emissão e absorção ao longo de raios que atravessam uma esfera analítica. Inclui duas fitas principais, microfilamentos, ruído volumétrico multiescala, vórtices contra-rotativos, torções, ondas, convergência, Fresnel, reflexos e iridescência.
-
-É uma aproximação visual de fluidos, não uma solução das equações de Navier–Stokes, nem uma simulação física de refração do ambiente real.
-
-## 4. Contrato visual a preservar
-
-- Orbe centralizado, composição quadrada 1:1, diâmetro nominal de 80% da área útil com escala 100%.
-- Casca óptica, correntes orgânicas, fumaça interna, paleta iridescente ciano/azul/violeta/magenta/dourado e cavidades escuras.
-- Um único motor visual com alterações por parâmetros, sem troca de vídeo.
-- Fundo externo transparente via canvas RGBA; o quadriculado é somente um fundo CSS de teste. O núcleo da esfera é predominantemente opaco; não há reconstrução de vidro fisicamente transmissivo.
-- Não alterar a arte aprovada sem revisão visual de Carlos.
-
-## 5. Estados e parâmetros reais
-
-Valores iniciais dos presets da implementação canônica:
-
-| Estado | rate | hue (°) | sat (%) | bright (%) | glow (%) | scale (%) |
-|---|---:|---:|---:|---:|---:|---:|
-| Repouso | 1.00 | 0 | 100 | 100 | 25 | 100 |
-| Escutando | 1.20 | 35 | 125 | 115 | 40 | 102 |
-| Raciocinando | 1.60 | 100 | 135 | 110 | 50 | 103 |
-| Falando | 1.35 | -35 | 145 | 125 | 60 | 105 |
-| Falha | 0.65 | -85 | 75 | 65 | 15 | 98 |
-| Desconectado | 0.25 | 0 | 30 | 30 | 4 | 97 |
-
-| Estado | smoke | swirl | turb | wave | vortex | converge |
-|---|---:|---:|---:|---:|---:|---:|
-| Repouso | 75 | 48 | 42 | 36 | 38 | 22 |
-| Escutando | 82 | 56 | 48 | 42 | 44 | 52 |
-| Raciocinando | 84 | 74 | 65 | 54 | 72 | 58 |
-| Falando | 80 | 66 | 56 | 70 | 52 | 35 |
-| Falha | 68 | 40 | 62 | 22 | 28 | 18 |
-| Desconectado | 38 | 18 | 12 | 10 | 8 | 8 |
-
-Os seis campos de fluido são percentuais. Os demais controles compartilhados permanecem com o valor ajustado ao trocar de estado; Restaurar estado os reinicializa.
-
-### Dicionário dos 18 parâmetros
-
-| Chave JSON | Unidade | Mín.–máx. | Passo | Efeito |
-|---|---|---|---|---|
-| rate | multiplicador | 0.10–2.50 | 0.05 | Velocidade da fase |
-| hue | graus | -180–180 | 1 | Rotação RGB em torno do eixo neutro |
-| sat | % | 0–200 | 1 | Saturação |
-| bright | % | 10–180 | 1 | Luminosidade |
-| glow | % | 0–100 | 1 | Halo externo |
-| scale | % | 85–110 | 1 | Escala |
-| radius | % | 30–49 | 0.5 | Raio de referência do halo |
-| feather | % | 0.5–10 | 0.5 | Suavização de início do halo |
-| depth | % | 20–160 | 5 | Densidade/absorção volumétrica |
-| filament | % | 0–160 | 5 | Intensidade de microfilamentos |
-| glass | % | 0–160 | 5 | Reflexos e casca óptica |
-| quality | amostras | 12–36 | 4 | Amostras por raio |
-| smoke | % | 0–100 | 1 | Fumaça interna |
-| swirl | % | 0–100 | 1 | Torção dos fluxos |
-| turb | % | 0–100 | 1 | Turbulência analítica |
-| wave | % | 0–100 | 1 | Ondas e marés |
-| vortex | % | 0–100 | 1 | Vórtices locais |
-| converge | % | 0–100 | 1 | Compressão/convergência |
-
-Defaults compartilhados: radius=42.5, feather=3, depth=100, filament=100, glass=100, quality=20.
-
-Exemplo de JSON exportado no repouso:
-
-```json
-{
-  "state": "Repouso",
-  "rate": 1,
-  "hue": 0,
-  "sat": 100,
-  "bright": 100,
-  "glow": 25,
-  "scale": 100,
-  "radius": 42.5,
-  "feather": 3,
-  "depth": 100,
-  "filament": 100,
-  "glass": 100,
-  "quality": 20,
-  "smoke": 75,
-  "swirl": 48,
-  "turb": 42,
-  "wave": 36,
-  "vortex": 38,
-  "converge": 22
-}
-```
-
-A exportação existe; importação persistente de JSON e API de configuração externa ainda não existem.
-
-## 6. Temporalidade e transparência
-
-A fase é acumulada por frame: phase = (phase + dt * rate * PI/4) mod 2PI. A rate=1, o ciclo nominal é de 8 segundos de tempo acumulado. As funções de tempo do shader usam seno/cosseno com frequências inteiras, permitindo periodicidade matemática a parâmetros fixos. A fase não reinicia nas trocas de estado.
-
-A interpolação dos valores usa 1-exp(-dt/0.12), equivalente a aproximadamente 360 ms para percorrer 95% de uma transição em condições regulares. O dt é limitado a 50 ms; em baixa taxa de quadros o tempo de animação pode ficar mais lento que o relógio real. O número de amostras é arredondado no shader.
-
-O contexto WebGL utiliza alpha=true e premultipliedAlpha=false. O shader calcula RGB e alpha da esfera e do halo. A propriedade radius controla principalmente o halo, não o raio geométrico da esfera. A composição final requer que o elemento hospedeiro também tenha fundo transparente.
-
-Não foram executadas medições de igualdade entre frames de fase 0 e 2PI, nem testes perceptuais sistemáticos de ciclos nesta revisão documental.
-
-## 7. Integração atual e futura
-
-A página pode ser executada autonomamente ou embutida como demonstração completa:
+### HTML isolado
 
 ```html
-<iframe
-  src="https://carlosrosset.com.br/samples/plasma-avatar/"
-  title="Laboratório Plasma Avatar Engine"
-  style="width:100%;height:700px;border:0"
-  loading="lazy">
+<iframe id="orb" src="./plasma-avatar/?state=idle"
+  title="Avatar" style="width:240px;height:240px;border:0;background:transparent">
 </iframe>
 ```
 
-Esse iframe inclui o laboratório inteiro (controles e fundo); não é a incorporação isolada e transparente do avatar. A página não possui protocolo postMessage nem API pública de estado. Não acessar variáveis internas ou DOM do iframe como contrato de produção.
+O iframe não tem menu, fundo ou cabeçalho. O canvas se mantém quadrado. O fundo do hospedeiro deve permitir a transparência.
 
-### Proposta de interface reutilizável (a implementar)
+### JavaScript nativo (mesma origem ou arquivos copiados para o projeto)
 
-```js
-// Exemplo de contrato futuro, não executável na versão atual.
-const avatar = createPlasmaAvatar({ canvas, quality: 'auto' });
-avatar.setState('LISTENING');
-avatar.setParameters({ smoke: 80, vortex: 45 });
-avatar.setAudioLevel(0.35); // envelope normalizado de 0 a 1
-avatar.pause();
-avatar.resume();
-avatar.dispose();
+```html
+<div id="orb" style="width:240px;height:240px"></div>
+<script type="module">
+import { PlasmaAvatar } from './plasma-avatar/plasma-avatar.js';
+const avatar = new PlasmaAvatar('#orb');
+await avatar.init();
+avatar.setState('speaking');
+avatar.setAudioLevel(0.65);
+</script>
 ```
 
-Extrair o motor, os shaders e os presets sem duplicar implementações; manter o index.html como bancada consumidora do mesmo motor. Uma API JS ou Web Component permitirá montagem em qualquer contêiner, inclusive 1/4 da apresentação em paisagem e avatar flutuante em retrato. A extração deve preservar o visual e usar testes de regressão antes de substituir o código canônico.
+### Controle por iframe
 
-Para LiveKit, mapear estados do agente e da conexão para IDLE, LISTENING, THINKING, SPEAKING, ERROR e OFFLINE. Calcular envelope de áudio (RMS/normalização e suavização) para pulsação ao falar. A integração deve respeitar o estado real do agente, não inferir fala apenas de qualquer áudio. A ligação ao SDK e a reatividade sonora ainda não estão implementadas.
+A página aceita mensagens somente do parent e de uma origem exata. Por padrão, a origem deve ser a mesma do iframe. Para integração entre origens, informe no src o parâmetro parentOrigin com a origem completa do hospedeiro (URL-encoded, sem barra final). O consumidor deve verificar event.origin e event.source. Aguarde plasma-avatar:ready antes de enviar comandos.
 
-## 8. Performance e compatibilidade
+```js
+const frame = document.querySelector('#orb');
+const origin = new URL(frame.src, location.href).origin;
+window.addEventListener('message', e => {
+  if (e.origin !== origin || e.source !== frame.contentWindow) return;
+  if (e.data?.type === 'plasma-avatar:ready') {
+    frame.contentWindow.postMessage({
+      type: 'plasma-avatar:command', id: '1',
+      action: 'setState', value: 'listening'
+    }, origin);
+  }
+});
+```
 
-A renderização é GPU-bound. O canvas interno é limitado a 560×560 pixels, DPR efetivo até 1.25, com 20 amostras por padrão e opção de 12–36. A proporção do canvas de renderização é quadrada. A dimensão CSS deve ser testada especialmente em telas baixas/paisagem para evitar distorção.
+Ações permitidas: setState, setParameters, setAudioLevel, pause, resume, reset, getState, getParameters, getMetrics. Resposta plasma-avatar:result com id, ok e result ou error. A API direta também fica em window.plasmaAvatar na página do iframe. Não utilizar origem wildcard para comandos.
 
-O custo de ray marching cresce aproximadamente com pixels × amostras, acrescido do custo do ruído e dos campos de fluxo. Não há benchmark comprovando FPS, uso de energia ou consumo de memória. Não confundir o baixo tamanho do código com baixo custo de renderização.
+## API JS
 
-Melhorias prioritárias: resolução adaptativa com histerese, medição de frame time, redução automática de amostras quando necessário, tratamento de webglcontextlost/restored, suspensão ao ficar fora da tela/aba oculta, fallback estático e suporte a prefers-reduced-motion. Atualmente o botão Pausar interrompe a fase, mas não cancela requestAnimationFrame; a GPU pode continuar trabalhando.
+| Método | Contrato |
+|---|---|
+| new PlasmaAvatar(target) | Canvas existente, seletor ou contêiner |
+| init(config?) / loadConfig(source?) | Assíncrono: JSON padrão, URL ou objeto validado |
+| applyConfig(object) | Síncrono: valida e aplica configuração, preservando fase |
+| setState(state) | idle, listening, thinking, speaking, error, offline (case-insensitive) |
+| getState() | Estado atual |
+| setParameters(object, {persist:false}?) | Ajustes temporários ou persistentes no preset em memória |
+| getParameters() | Cópia dos parâmetros alvo |
+| exportConfig() | Cópia integral do JSON em memória |
+| setAudioLevel(0..1) | Envelope de áudio externo, efeito apenas em speaking |
+| pause() / resume() | Suspender fase/RAF e retomar; ajustes pausados redesenham |
+| reset() | Retorna ao preset carregado do estado atual |
+| getMetrics() | FPS estimado por RAF, resolução, fase, pausa, fator adaptativo |
+| destroy() | Cancela RAF, libera recursos e listeners |
 
-## 9. Critérios de aceitação para integração
+Eventos: statechange, parameterschange, metrics (aproximadamente a cada segundo), error. Todos são CustomEvent. A engine suspende em aba oculta e tenta reconstruir o contexto WebGL restaurado. Não há captura de microfone nem integração LiveKit embutida: o consumidor envia estado e envelope RMS normalizado. Sem telemetria externa.
 
-| Verificação | Meta sugerida | Situação |
-|---|---|---|
-| Arte e parametrização | Preservar aparência vencedora | Aprovadas por Carlos |
-| Fonte única | Uma implementação publicada | Verificada no Git |
-| Alpha | Composição sem retângulo em fundos diversos | Validar em navegador |
-| Periodicidade | Comparar fase 0 e 2PI, e três ciclos visuais | Pendente |
-| Estados | Seis presets e troca sem reiniciar fase | Implementado; teste automatizado pendente |
-| Performance | >=30 FPS sustentados no dispositivo-alvo; 60 quando viável | Não medida |
-| Compatibilidade | Android Chrome, iOS Safari e desktop | Não homologada nesta revisão |
-| Ciclo de vida | Liberar GPU, listeners e animação ao desmontar | Pendente |
-| LiveKit | Eventos reais e envelope de áudio | Pendente |
+## Configuração e Studio
 
-## 10. Manutenção
+O JSON schemaVersion 1.0.0 contém initialState, render, transition, audio e os seis objetos states. Cada estado contém os 18 parâmetros completos. O módulo exporta FIELDS e STATE_LABELS para o Studio. Importação rejeita chaves de parâmetros desconhecidas, valores não numéricos ou fora dos limites, estados incompletos e versão de schema incompatível.
 
-A versão vencedora está no endereço único plasma-avatar/index.html. O README é documentação e não uma segunda versão do avatar. Não publicar novas cópias da bancada. Mudanças internas devem preservar a identidade visual e ser versionadas no Git, com evidências e aprovação quando afetarem a arte.
+O Studio edita cada estado independentemente. Importa, baixa ou copia o JSON integral, ajusta estado inicial, resolução, DPR, adaptação, transição e ganhos de áudio. Restaurar estado/tudo usa o JSON oficial carregado no início. Alterações são locais até publicação manual do JSON; nenhum acesso de escrita ao GitHub é necessário no browser.
 
-Não há licença específica declarada neste diretório. Não presumir permissão de redistribuição ou uso por terceiros somente por o repositório ser público.
+### Dicionário de parâmetros
 
-Revisão documental: 11/12/2026. Base: leitura direta do index.html consolidado (blob 5acecf35c386e1e3f4fb71041edef96ac2e9f2a7). Nenhuma mudança de renderização nesta revisão.
+| Chave | Unidade | Limite | Passo | Finalidade |
+|---|---|---|---|---|
+| rate | × | 0.1–2.5 | 0.05 | Velocidade |
+| hue | ° | -180–180 | 1 | Matiz |
+| sat | % | 0–200 | 1 | Saturação |
+| bright | % | 10–180 | 1 | Luminosidade |
+| glow | % | 0–100 | 1 | Halo |
+| scale | % | 85–110 | 1 | Escala |
+| radius | % | 30–49 | 0.5 | Raio do halo |
+| feather | % | 0.5–10 | 0.5 | Suavidade da borda |
+| depth | % | 20–160 | 5 | Densidade volumétrica |
+| filament | % | 0–160 | 5 | Microfilamentos |
+| glass | % | 0–160 | 5 | Vidro e iridescência |
+| quality | amostras | 12–36 | 4 | Amostras em profundidade |
+| smoke | % | 0–100 | 1 | Fumaça volumétrica |
+| swirl | % | 0–100 | 1 | Redemoinhos |
+| turb | % | 0–100 | 1 | Turbulência |
+| wave | % | 0–100 | 1 | Ondas e marés |
+| vortex | % | 0–100 | 1 | Vórtices |
+| converge | % | 0–100 | 1 | Convergência |
+
+Defaults idênticos ao código homologado: resolução 560, DPR máximo 1.25, 20 amostras, constante de transição 120 ms. Qualidade adaptativa opcional (desligada por padrão), reduz resolução quando FPS estimado fica abaixo do alvo. O controle radius modifica principalmente o halo.
+
+## Temporalidade e óptica
+
+Shader original: integração volumétrica front-to-back, ruído 3D, vórtices contra-rotativos, ondas periódicas, filamentos, refração aproximada, Fresnel, iridescência e halo RGBA. Não é um solucionador Navier–Stokes. O interior é predominantemente opaco; o exterior tem alpha nativo. O ciclo nominal é 8 s em rate=1; o dt é limitado a 50 ms, portanto FPS baixo pode desacelerar o tempo visual. As transições interpolam parâmetros sem reiniciar a fase. O áudio acrescenta pulsação de escala, halo e brilho apenas no estado speaking.
+
+## Homologação e manutenção
+
+Identidade artística aprovada antes da refatoração. Vertex e fragment shader extraídos sem alteração de conteúdo. Presets e parâmetros originais mantidos; edição independente por estado e envelope de áudio são novas funções. Métricas RAF não são benchmark de GPU. A qualidade adaptativa pode alterar nitidez, mas está desativada por padrão. Testar equivalência de pixels em fase fixa, alpha, FPS em Android/iOS/desktop, troca de estados, importação inválida, ciclo de vida e integração cross-origin antes de produção. Não foi declarada licença específica. Não reintroduzir versões de arte ou dependências sem aprovação.
