@@ -100,7 +100,7 @@ if(hasVideo>.5){
  float lum=max(c.r,max(c.g,c.b));
  alpha=max(edge,(1.0-smoothstep(radius,radius+feather*2.0,r))*smoothstep(.025,.18,lum));
 }else{
- float ang=atan(p.y,p.x);
+ float ang=atan(p.y,p.x+0.000001);
  float rr=.40*(1.0+.009*sin(t)+.006*sin(3.0*ang-t));
  vec2 q=p/rr;float r2=dot(q,q);float z=sqrt(max(0.0,1.0-r2));
  c=vec3(0.0);alpha=1.0-smoothstep(rr-.0015,rr+.0025,r);
@@ -126,7 +126,7 @@ if(hasVideo>.5){
   vec3 film=.52+.48*cos(6.2831853*(vec3(0.0,.33,.67)+.37*fresnel+.23*ang/3.14159265+.09*sin(t)));
   float spec1=pow(max(0.0,dot(n,normalize(vec3(-.45,.67,.59)))),70.0);
   float spec2=pow(max(0.0,dot(n,normalize(vec3(.55,-.44,.75)))),32.0);
-  float arc=exp(-pow((q.y-.57-.21*sin(2.4*q.x))/.035,2.0))*smoothstep(.12,.55,-q.x+.4)*(1.0-smoothstep(.76,.96,sqrt(r2)));
+  float arc=exp(-pow(abs(q.y-.57-.21*sin(2.4*q.x))/.035,2.0))*smoothstep(.12,.55,-q.x+.4)*(1.0-smoothstep(.76,.96,sqrt(r2)));
   c=accum+vec3(.007,.010,.024)*(1.0-transmission);
   c+=glass*(film*(.42*fresnel+.44*rim)+vec3(.86,.96,1.0)*(.58*spec1+.16*arc)+vec3(1.0,.68,.35)*.36*spec2);
   c*=.985+.015*sin(t);
