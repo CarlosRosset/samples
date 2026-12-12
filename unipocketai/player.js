@@ -26,9 +26,34 @@ manual.addEventListener("click",()=>{automatic=false;renderButtons();message(req
 $("modeLabel").addEventListener("click",()=>{if(automatic)manual.click();else auto.click()});
 $("speed").addEventListener("change",()=>{a.playbackRate=Number($("speed").value)});
 $("scriptButton").addEventListener("click",()=>{scriptOpen=!scriptOpen;$("transcript").hidden=!scriptOpen;$("scriptButton").setAttribute("aria-expanded",String(scriptOpen));loadScript()});
-const app=$("app");let immersive=false;function setFull(v){immersive=v;app.classList.toggle("immersive",v);$("fullButton").setAttribute("aria-pressed",String(v));$("fullButton").textContent=v?"⛶ Sair":"⛶ Tela cheia"}
+const app=$("app");let immersive=false;function setFull(v){immersive=v;app.classList.toggle("immersive",v);$("fullButton").setAttribute("aria-pressed",String(v));$("fullButton").textContent=v?"⛶ Sair":"⛶ Tela cheia";showControls()}
 $("fullButton").addEventListener("click",async()=>{if(immersive){if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen().catch(()=>{});setFull(false)}else{setFull(true);if(app.requestFullscreen)try{await app.requestFullscreen()}catch{}}});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)setFull(false)});
 document.addEventListener("keydown",e=>{if(e.target.closest("button,input,select,textarea")||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===" "){e.preventDefault();toggle()}else if(e.key==="ArrowLeft"){e.preventDefault();navigate(i-1)}else if(e.key==="ArrowRight"){e.preventDefault();navigate(i+1)}else if(e.key==="Escape"&&immersive&&!document.fullscreenElement)setFull(false)});
 async function init(){try{const r=await fetch("manifest.json");if(!r.ok)throw Error(r.status);const data=await r.json();if(!Array.isArray(data.slides)||data.slides.length!==16||!data.slides.every((s,k)=>s.numero===k+1&&s.imagem&&s.audio&&s.roteiro&&Number.isFinite(s.duracao)&&s.duracao>0))throw Error("Manifesto inválido");slides=data.slides;total=slides.reduce((sum,s)=>sum+s.duracao,0);for(const [k,s]of slides.entries()){const opt=document.createElement("option");opt.value=String(k);opt.textContent=pad(s.numero)+" — "+s.titulo;jump.append(opt)}ready=true;const n=Number(new URLSearchParams(location.search).get("slide")||1);load(Number.isInteger(n)&&n>=1&&n<=slides.length?n-1:0,false)}catch(e){message("Não foi possível carregar a apresentação. Atualize a página.");play.disabled=auto.disabled=manual.disabled=prev.disabled=next.disabled=jump.disabled=true}}
+
+// V1.1 — immersive UI only; playback logic is unchanged.
+let hideTimer=null, keyboardUI=false, pointerOverControls=false;
+const controlPanel=app.querySelector(".controls"),headPanel=app.querySelector(".head-actions");
+function scheduleControls(){
+  clearTimeout(hideTimer);
+  if(!immersive||a.paused||a.ended||!requested||scriptOpen||pointerOverControls||(keyboardUI&&app.contains(document.activeElement)&&document.activeElement!==document.body))return;
+  hideTimer=setTimeout(()=>{
+    if(immersive&&!a.paused&&!a.ended&&requested&&!scriptOpen&&!pointerOverControls&&!(keyboardUI&&app.contains(document.activeElement)&&document.activeElement!==document.body))app.classList.add("controls-hidden");
+  },3000);
+}
+function showControls(){app.classList.remove("controls-hidden");scheduleControls()}
+app.addEventListener("pointermove",e=>{if(immersive&&e.pointerType==="mouse"){keyboardUI=false;showControls()}});
+app.addEventListener("pointerdown",()=>{keyboardUI=false;showControls()});
+for(const panel of [controlPanel,headPanel]){
+  panel.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){pointerOverControls=true;showControls()}});
+  panel.addEventListener("pointerleave",()=>{pointerOverControls=false;scheduleControls()});
+}
+document.addEventListener("keydown",()=>{keyboardUI=true;showControls()},true);
+app.addEventListener("focusin",showControls);
+app.addEventListener("focusout",()=>{queueMicrotask(scheduleControls)});
+for(const event of ["playing","pause","ended","error","waiting"])a.addEventListener(event,showControls);
+$("scriptButton").addEventListener("click",showControls);
+document.addEventListener("visibilitychange",showControls);
+
 void init();
