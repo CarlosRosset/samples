@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<title>UniPocketAI · Pitch audiovisual</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main id="app">
+<header class="top">
+<div class="brand"><span class="mark" aria-hidden="true">◉</span><div><strong>UniPocket<span>AI</span></strong><small>PERSONAL COMPUTING ENVIRONMENT</small></div></div>
+<div class="head-actions"><button id="scriptButton" aria-expanded="false" title="Exibir roteiro">Roteiro</button><button id="fullButton" title="Tela cheia">⛶ <span class="wide">Tela cheia</span></button></div>
+</header>
+<section class="intro" aria-label="Modo da apresentação">
+<div><div class="eyebrow">PITCH AUDIOVISUAL · VOZ DAVI</div><h1>Seu universo digital no bolso.</h1><p>Escolha como assistir. Você controla o ritmo.</p></div>
+<div class="modes"><button id="auto" class="primary" aria-pressed="false">▶ Reprodução automática</button><button id="manual" aria-pressed="true">Modo manual</button></div>
+</section>
+<section id="player" class="player" aria-label="Apresentação de slides">
+<div class="stage">
+<img id="slide" src="slides/01-Identidade-Comercial.png" alt="Slide 1 — Identidade comercial" decoding="async">
+<div class="stage-badge" id="number">01 / 16</div>
+</div>
+<section class="controls" aria-label="Controles de reprodução">
+<div class="metadata"><div class="slide-meta"><button id="modeLabel" class="mode-toggle" aria-pressed="false" title="Alternar reprodução automática">AUTO: DESLIGADO</button><h2 id="slideTitle">Identidade comercial</h2></div><div class="time-total"><small>APRESENTAÇÃO</small><strong id="totalTime">00:00 / 11:43</strong></div></div>
+<div class="progress-row"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posição no áudio do slide"><span id="duration">0:37</span></div>
+<div class="transport">
+<button id="prev" title="Slide anterior (←)">← <span class="wide">Anterior</span></button>
+<button id="play" class="primary play" aria-label="Reproduzir">▶ Reproduzir</button>
+<button id="next" title="Próximo slide (→)"><span class="wide">Próximo</span> →</button>
+<label class="speed"><span class="sr-only">Velocidade</span><select id="speed" aria-label="Velocidade da reprodução"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+</div>
+<div class="bottom"><span id="status" role="status" aria-live="polite">Carregando apresentação…</span><div class="jump"><label for="jump">Slide</label><select id="jump" aria-label="Ir para o slide"></select></div></div>
+<div class="overall" aria-label="Progresso geral"><div id="overallBar"></div></div>
+</section>
+<aside id="transcript" hidden aria-label="Roteiro do slide"><h3>Roteiro do slide <span>· texto integral</span></h3><p id="scriptText">Carregando roteiro…</p><small>Transcrição estática do roteiro original, ainda sem sincronização por palavra.</small></aside>
+<audio id="audio" preload="metadata" playsinline></audio>
+</section>
+<footer><span>UniPocketAI · Conecte. Inicie. Continue.</span><span class="wide">← → navegar · Espaço reproduzir/pausar</span></footer>
+<noscript>Ative o JavaScript para utilizar a apresentação audiovisual.</noscript>
+</main>
+<script src="player.js?v=1" defer></script>
+</body>
+</html>

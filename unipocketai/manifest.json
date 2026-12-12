@@ -1,0 +1,152 @@
+{
+  "produto": "UniPocketAI",
+  "versao": "1.0.0",
+  "idioma": "pt-BR",
+  "narracao": "Davi",
+  "slides": [
+    {
+      "numero": 1,
+      "titulo": "Identidade comercial",
+      "duracao": 36.7,
+      "imagem": "slides/01-Identidade-Comercial.png",
+      "roteiro": "slides/01-Identidade-Comercial.txt",
+      "audio": "slides/01-Identidade-Comercial.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 2,
+      "titulo": "O problema e a oportunidade",
+      "duracao": 38,
+      "imagem": "slides/02-Problema-e-Oportunidade.png",
+      "roteiro": "slides/02-Problema-e-Oportunidade.txt",
+      "audio": "slides/02-Problema-e-Oportunidade.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 3,
+      "titulo": "A solução e a proposta de valor",
+      "duracao": 37.7,
+      "imagem": "slides/03-Proposta-de-Valor.png",
+      "roteiro": "slides/03-Proposta-de-Valor.txt",
+      "audio": "slides/03-Proposta-de-Valor.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 4,
+      "titulo": "Arquitetura dos três níveis",
+      "duracao": 45.7,
+      "imagem": "slides/04-Arquitetura-Tres-Niveis.png",
+      "roteiro": "slides/04-Arquitetura-Tres-Niveis.txt",
+      "audio": "slides/04-Arquitetura-Tres-Niveis.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 5,
+      "titulo": "Continuidade operacional — planos A e B",
+      "duracao": 37.9,
+      "imagem": "slides/05-Continuidade-Planos-A-e-B.png",
+      "roteiro": "slides/05-Continuidade-Planos-A-e-B.txt",
+      "audio": "slides/05-Continuidade-Planos-A-e-B.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 6,
+      "titulo": "Inteligência artificial pessoal",
+      "duracao": 45.3,
+      "imagem": "slides/06-Inteligencia-Artificial-Pessoal.png",
+      "roteiro": "slides/06-Inteligencia-Artificial-Pessoal.txt",
+      "audio": "slides/06-Inteligencia-Artificial-Pessoal.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 7,
+      "titulo": "Autonomia offline e expansão online",
+      "duracao": 41.7,
+      "imagem": "slides/07-Offline-e-Online.png",
+      "roteiro": "slides/07-Offline-e-Online.txt",
+      "audio": "slides/07-Offline-e-Online.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 8,
+      "titulo": "Fundamentação da viabilidade técnica",
+      "duracao": 46.4,
+      "imagem": "slides/08-Viabilidade-Tecnica.png",
+      "roteiro": "slides/08-Viabilidade-Tecnica.txt",
+      "audio": "slides/08-Viabilidade-Tecnica.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 9,
+      "titulo": "START — orquestração determinística",
+      "duracao": 46.8,
+      "imagem": "slides/09-START-Orquestracao.png",
+      "roteiro": "slides/09-START-Orquestracao.txt",
+      "audio": "slides/09-START-Orquestracao.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 10,
+      "titulo": "Linha de produtos comercializáveis",
+      "duracao": 43.2,
+      "imagem": "slides/10-Linha-de-Produtos.png",
+      "roteiro": "slides/10-Linha-de-Produtos.txt",
+      "audio": "slides/10-Linha-de-Produtos.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 11,
+      "titulo": "Público e mercado inicial",
+      "duracao": 44.9,
+      "imagem": "slides/11-Mercado-Inicial.png",
+      "roteiro": "slides/11-Mercado-Inicial.txt",
+      "audio": "slides/11-Mercado-Inicial.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 12,
+      "titulo": "Monetização e evolução colaborativa",
+      "duracao": 54.6,
+      "imagem": "slides/12-Modelo-de-Negocio.png",
+      "roteiro": "slides/12-Modelo-de-Negocio.txt",
+      "audio": "slides/12-Modelo-de-Negocio.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 13,
+      "titulo": "POC e critérios de homologação",
+      "duracao": 46.6,
+      "imagem": "slides/13-POC-e-Homologacao.png",
+      "roteiro": "slides/13-POC-e-Homologacao.txt",
+      "audio": "slides/13-POC-e-Homologacao.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 14,
+      "titulo": "Segurança, riscos e confiança",
+      "duracao": 48.2,
+      "imagem": "slides/14-Riscos-e-Confianca.png",
+      "roteiro": "slides/14-Riscos-e-Confianca.txt",
+      "audio": "slides/14-Riscos-e-Confianca.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 15,
+      "titulo": "Manifesto e convite à evolução",
+      "duracao": 45,
+      "imagem": "slides/15-Manifesto-e-Convite.png",
+      "roteiro": "slides/15-Manifesto-e-Convite.txt",
+      "audio": "slides/15-Manifesto-e-Convite.mp3",
+      "apendice": false
+    },
+    {
+      "numero": 16,
+      "titulo": "Apêndice de referências técnicas",
+      "duracao": 44.4,
+      "imagem": "slides/16-Referencias-Tecnicas.png",
+      "roteiro": "slides/16-Referencias-Tecnicas.txt",
+      "audio": "slides/16-Referencias-Tecnicas.mp3",
+      "apendice": true
+    }
+  ]
+}
