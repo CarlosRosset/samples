@@ -9,3 +9,6 @@ A paleta é provisória; a integração ao portal autenticado e a conformidade c
 
 ## Verificação
 Acesso por HTTP, incluindo ?slide=4, navegação manual, fullscreen, rotação e painel de roteiro. Após integração audiovisual, testar ended, pausa/retomada, saltos e erros de mídia. Não publicar no portal institucional antes da homologação.
+
+## v0.2.0 — apresentação audiovisual para homologação (14/12/2026)
+Sete MP3 originais, voz Flávia (Dany), 24 kHz mono, 64 kbps, sem recodificação. Roteiros e imagens preservados. SHA-256 e decodificação integral conferidos por Aurora; os blobs Git correspondem aos binários auditados. Duração total medida: 639,84 s. Reprodução automática e manual disponíveis após carregamento do manifesto. Homologação auditiva e teste real no domínio ainda pendentes. A abertura do slide 01 corresponde à revisão congelada bd55241, não à proposta ampliada posterior. Evidências internas permanecem no Drive.

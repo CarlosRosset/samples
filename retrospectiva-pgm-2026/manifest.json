@@ -1,79 +1,80 @@
 {
   "produto": "Retrospectiva 2026 — Centro de Estudos da PGM Maceió",
-  "versao": "0.1.0",
+  "versao": "0.2.0",
   "idioma": "pt-BR",
-  "narracao": null,
-  "estado": "roteiros-prontos-para-homologacao",
+  "narracao": "Flávia",
+  "estado": "audiovisual-pronto-para-homologacao",
   "slides": [
     {
       "numero": 1,
       "titulo": "Retrospectiva 2026",
-      "duracao": 0,
+      "duracao": 54.768,
       "imagem": "slides/01-retrospectiva-2026.png",
       "roteiro": "slides/01-retrospectiva-2026.txt",
       "audio": "slides/01-retrospectiva-2026.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     },
     {
       "numero": 2,
       "titulo": "Antes e agora",
-      "duracao": 0,
+      "duracao": 84.696,
       "imagem": "slides/02-antes-e-agora.png",
       "roteiro": "slides/02-antes-e-agora.txt",
       "audio": "slides/02-antes-e-agora.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     },
     {
       "numero": 3,
       "titulo": "Certificados",
-      "duracao": 0,
+      "duracao": 86.616,
       "imagem": "slides/03-certificados.png",
       "roteiro": "slides/03-certificados.txt",
       "audio": "slides/03-certificados.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     },
     {
       "numero": 4,
       "titulo": "Indicadores",
-      "duracao": 0,
+      "duracao": 112.944,
       "imagem": "slides/04-indicadores.png",
       "roteiro": "slides/04-indicadores.txt",
       "audio": "slides/04-indicadores.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     },
     {
       "numero": 5,
       "titulo": "Linha do tempo",
-      "duracao": 0,
+      "duracao": 98.784,
       "imagem": "slides/05-linha-do-tempo.png",
       "roteiro": "slides/05-linha-do-tempo.txt",
       "audio": "slides/05-linha-do-tempo.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     },
     {
       "numero": 6,
       "titulo": "Ecossistema",
-      "duracao": 0,
+      "duracao": 97.968,
       "imagem": "slides/06-ecossistema.png",
       "roteiro": "slides/06-ecossistema.txt",
       "audio": "slides/06-ecossistema.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     },
     {
       "numero": 7,
       "titulo": "Inovação e futuro",
-      "duracao": 0,
+      "duracao": 104.064,
       "imagem": "slides/07-inovacao-e-futuro.png",
       "roteiro": "slides/07-inovacao-e-futuro.txt",
       "audio": "slides/07-inovacao-e-futuro.mp3",
       "roteiroPronto": true,
-      "audioPronto": false
+      "audioPronto": true
     }
-  ]
+  ],
+  "duracaoTotal": 639.84
 }
