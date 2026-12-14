@@ -1,0 +1,54 @@
+:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--line:#26314a;--fg:#f3f5ff;--muted:#9faac4;--accent:#a392ff;--cyan:#79dcf5;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#191a3b 0,transparent 48%),var(--bg);color:var(--fg)}button,select,input{font:inherit}button,select{border:1px solid var(--line);border-radius:10px;background:#161e30;color:var(--fg);min-height:42px;padding:8px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(120deg,#7654d8,#4e67d4);border-color:#9886ff;color:#fff;font-weight:700}.primary[aria-pressed=true]{box-shadow:0 0 0 2px #a392ff66}.modes button[aria-pressed=true]:not(.primary){border-color:var(--cyan);color:var(--cyan)}#app{max-width:1240px;margin:auto;padding:12px clamp(10px,3vw,28px) max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:9px;min-width:0}.brand .mark{font-size:29px;color:var(--cyan);text-shadow:0 0 15px #7768f5}.brand strong{font-size:clamp(19px,3vw,28px);letter-spacing:-1px}.brand strong span{color:var(--accent)}.brand small{display:block;font-size:8px;letter-spacing:1.5px;color:var(--muted)}.head-actions,.modes,.transport{display:flex;align-items:center;gap:8px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--cyan)}h1{font-size:clamp(24px,4vw,39px);letter-spacing:-1.3px;margin:5px 0}p{margin:0}.intro p{color:var(--muted);font-size:14px}.player{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel);box-shadow:0 12px 50px #0006}.stage{position:relative;width:100%;aspect-ratio:16/9;background:#02040a;display:flex;align-items:center;justify-content:center}.stage img{width:100%;height:100%;object-fit:contain;display:block}.stage-badge{position:absolute;right:12px;top:12px;background:#050814dd;border:1px solid #ffffff25;border-radius:8px;padding:6px 10px;font-size:12px;font-variant-numeric:tabular-nums}.controls{padding:13px 16px;display:flex;flex-direction:column;gap:10px}.metadata,.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}.slide-meta{min-width:0}.slide-meta span,.time-total small{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px}.slide-meta h2{font-size:clamp(15px,2.5vw,22px);margin:3px 0 0;line-height:1.3}.time-total{text-align:right;flex-shrink:0}.time-total small{display:block}.time-total strong{font-variant-numeric:tabular-nums;font-size:13px}.progress-row{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.progress-row input{flex:1;min-width:0;accent-color:var(--accent);cursor:pointer}.transport{justify-content:center}.transport .play{min-width:136px}.bottom{font-size:12px;color:var(--muted)}.jump{display:flex;align-items:center;gap:6px;min-width:0}.jump select{max-width:min(42vw,300px);min-height:36px;font-size:12px}.overall{height:3px;border-radius:8px;background:#29324a;overflow:hidden}.overall div{height:100%;width:0;background:linear-gradient(90deg,#6bc8ee,#a392ff);transition:width .15s}#transcript{border-top:1px solid var(--line);padding:16px 20px;max-height:45vh;overflow:auto}#transcript h3{font-size:16px;margin:0 0 12px}#transcript h3 span,#transcript small{font-weight:400;color:var(--muted);font-size:12px}#scriptText{white-space:pre-wrap;line-height:1.65;margin:0 0 12px;color:#dce4f9}footer{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}#app.immersive{position:fixed;inset:0;z-index:10;background:var(--bg);max-width:none;padding:8px;gap:7px;overflow:auto}#app.immersive .intro,#app.immersive footer{display:none}#app.immersive .player{display:flex;flex-direction:column;flex:1;min-height:0}#app.immersive .stage{flex:1;min-height:0;aspect-ratio:auto}#app.immersive .stage img{position:absolute;inset:0}#app.immersive .controls{flex-shrink:0}#app.immersive #transcript{max-height:24vh;flex-shrink:0}@media(max-width:600px){#app{gap:12px}.wide{display:none}.brand small{letter-spacing:.5px;font-size:7px}.head-actions button{padding:7px 9px;font-size:12px}.modes{width:100%}.modes button{flex:1;padding:9px 5px;font-size:13px}.controls{padding:10px;gap:9px}.transport{gap:6px}.transport button{min-width:42px}.transport .play{flex:1;min-width:0}.stage-badge{right:6px;top:6px;font-size:10px;padding:4px 6px}.bottom{gap:6px}#status{max-width:53%}.brand .mark{font-size:21px}.brand strong{font-size:20px}}@media(orientation:landscape) and (max-height:550px){#app{max-width:none;padding:6px 12px;gap:6px}.intro{display:none}#app:not(.immersive) .stage{height:calc(100dvh - 205px);min-height:125px;aspect-ratio:auto}.controls{padding:6px 10px;gap:5px}.top button,.transport button,.transport select{min-height:34px;padding:5px 10px}.brand small,.time-total small,footer{display:none}#app.immersive .top{display:flex}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mode-toggle{border:1px solid #35415a;background:#121b2d;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.7px;border-radius:6px;min-height:28px;padding:3px 8px}.mode-toggle[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan)}.slide-meta h2{margin-top:5px}
+
+/* V1.1 — content-first, true immersive mode. The slide never reflows when controls hide. */
+#app.immersive{padding:0;gap:0;overflow:hidden;background:#05070c}
+#app.immersive .player{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;background:#05070c;overflow:hidden}
+#app.immersive .stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto}
+#app.immersive .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#app.immersive .stage-badge{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:auto;background:#080b14d9;transition:opacity .18s}
+#app.immersive .top{position:absolute;z-index:4;top:0;left:0;right:0;justify-content:flex-end;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 12px max(10px,env(safe-area-inset-left));pointer-events:none;transition:opacity .18s}
+#app.immersive .brand{display:none}
+#app.immersive .head-actions{pointer-events:auto}
+#app.immersive .head-actions button{min-height:36px;padding:5px 10px;font-size:13px;background:#101827e8}
+#app.immersive .controls{position:absolute;z-index:3;bottom:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 12px;padding:12px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(transparent,#070b14ee 28%,#070b14fa);transition:opacity .18s}
+#app.immersive .progress-row{grid-column:1/-1;grid-row:1;gap:8px;font-size:11px;min-height:22px}
+#app.immersive .metadata{grid-column:1;grid-row:2;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+#app.immersive .slide-meta h2,#app.immersive .time-total small,#app.immersive .jump label{display:none}
+#app.immersive .time-total strong{font-size:11px}
+#app.immersive .transport{grid-column:2;grid-row:2;gap:5px;justify-content:center}
+#app.immersive .transport button,#app.immersive .transport select,#app.immersive .jump select{min-height:36px;padding:4px 9px;font-size:13px}
+#app.immersive .transport .play{min-width:100px;flex:0 0 auto}
+#app.immersive .transport .wide{display:none}
+#app.immersive .bottom{grid-column:3;grid-row:2;justify-content:flex-end;gap:6px}
+#app.immersive #status{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:calc(100% + 4px);max-width:calc(100% - 24px);font-size:11px;background:#080b14d9;padding:3px 6px;border-radius:4px}
+#app.immersive .jump select{max-width:min(25vw,220px);min-width:0}
+#app.immersive .overall{grid-column:1/-1;grid-row:3;height:2px}
+#app.immersive #transcript{position:absolute;z-index:2;top:max(52px,calc(env(safe-area-inset-top) + 44px));right:max(10px,env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:min(42%,480px);max-height:none;overflow:auto;background:#111827f5;border:1px solid #35415a;border-radius:10px;padding:12px 15px}
+#app.immersive.controls-hidden .controls,#app.immersive.controls-hidden .top,#app.immersive.controls-hidden .stage-badge{opacity:0;pointer-events:none}
+#app.immersive.controls-hidden .head-actions{pointer-events:none}
+#app.immersive.controls-hidden .controls:focus-within,#app.immersive.controls-hidden .top:focus-within{ /* focus is revealed by JS on keyboard navigation */ }
+@media(max-width:680px) and (orientation:portrait){
+  #app.immersive .controls{grid-template-columns:1fr 1fr;gap:3px 8px}
+  #app.immersive .metadata{grid-column:1;grid-row:2}
+  #app.immersive .bottom{grid-column:2;grid-row:2}
+  #app.immersive .jump select{max-width:42vw}
+  #app.immersive .transport{grid-column:1/-1;grid-row:3}
+  #app.immersive .overall{grid-row:4}
+  #app.immersive #transcript{top:55%;left:10px;right:10px;width:auto;bottom:calc(145px + env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #app:not(.immersive) .controls{gap:3px;padding:5px 10px}
+  #app:not(.immersive) .metadata h2{font-size:13px}
+  #app:not(.immersive) .stage{height:calc(100dvh - 165px);min-height:90px}
+  #app.immersive .controls{padding-top:8px;gap:3px 6px}
+  #app.immersive .metadata{gap:4px}
+  #app.immersive .mode-toggle{min-height:32px;padding:3px 5px;font-size:9px}
+  #app.immersive .transport button,#app.immersive .transport select,#app.immersive .jump select{min-height:34px;padding:3px 7px;font-size:12px}
+  #app.immersive .transport .play{min-width:84px}
+  #app.immersive #transcript{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#app.immersive .controls,#app.immersive .top,#app.immersive .stage-badge{transition:none}}
+
+/* Retrospectiva PGM — paleta provisória, integração visual final será homologada no portal. */
+:root{--accent:#d5b777;--cyan:#ead6a8;--bg:#0a1422;--panel:#152133;--line:#35435a}body{background:radial-gradient(ellipse at 85% 0,#24354a 0,transparent 48%),var(--bg)}.primary{background:linear-gradient(120deg,#a27b37,#805e28);border-color:#d5b777;color:#fff}.overall div{background:linear-gradient(90deg,#9f7837,#d5b777)}.brand .mark{text-shadow:none}.primary[aria-pressed=true]{box-shadow:0 0 0 2px #d5b77766}
