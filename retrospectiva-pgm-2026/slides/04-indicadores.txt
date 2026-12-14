@@ -1,0 +1,9 @@
+Agora conseguimos observar a participação de maneira mais organizada. Os dados apresentados foram consolidados em uma consulta ao banco de dados realizada em 25 de novembro de 2026, entre 13 horas e 35 minutos e 13 horas e 36 minutos, no horário de Maceió.
+
+Nesse levantamento, o sistema registrava 16 eventos finalizados, incluindo registros históricos cadastrados posteriormente, e 253 pessoas cadastradas. Nos eventos considerados, 235 pessoas distintas realizaram 920 inscrições confirmadas. Foram registradas 730 presenças, envolvendo 210 pessoas diferentes.
+
+É importante compreender que inscrições e presenças representam vínculos entre pessoas e eventos: uma mesma pessoa pode participar de diversas atividades. Por isso, a relação entre as 730 presenças e as 920 inscrições corresponde a 79,3% de comparecimento por inscrição, e não a uma taxa calculada sobre todas as pessoas cadastradas.
+
+Outro indicador importante é a rastreabilidade. Das 730 presenças, 694 possuem uma data de check-in utilizável, ou 95,1%. As outras 36 não possuem essa informação utilizável. Esse percentual descreve a qualidade do registro temporal, independentemente do mecanismo de check-in utilizado.
+
+Mais do que volume, esses números representam a possibilidade de acompanhar os eventos com informações estruturadas, distinguir pessoas de participações e orientar decisões futuras. Esses resultados foram construídos progressivamente. Vamos olhar os principais marcos dessa jornada.
