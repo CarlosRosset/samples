@@ -1,9 +1,8 @@
 {
   "produto": "Retrospectiva 2026 — Centro de Estudos da PGM Maceió",
-  "versao": "0.2.0",
   "idioma": "pt-BR",
-  "narracao": "Flávia",
-  "estado": "audiovisual-pronto-para-homologacao",
+  "narracao": "Corujinha do Centro de Estudos da PGM de Maceió",
+  "estado": "concluida",
   "slides": [
     {
       "numero": 1,
@@ -76,5 +75,9 @@
       "audioPronto": true
     }
   ],
-  "duracaoTotal": 639.84
+  "duracaoTotal": 639.84,
+  "aprovacao": {
+    "estado": "aprovada",
+    "data": "2026-12-14"
+  }
 }
