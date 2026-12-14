@@ -1,0 +1,9 @@
+Hoje, o Centro de Estudos conta com muito mais do que um portal de divulgação. Temos um ecossistema que conecta o público, a gestão e os serviços oferecidos, sustentado por dados e processos integrados.
+
+O portal institucional apresenta a agenda, divulga os eventos e as palestras, valoriza seus palestrantes e oferece acesso aos serviços. Na área destinada ao público, as pessoas podem realizar seu cadastro e suas inscrições, validar os canais de contato e acompanhar seu histórico de participação.
+
+A gestão dispõe de ferramentas para organizar eventos, acompanhar inscrições e configurar os certificados. A frente de presença relaciona o check-in por QR Code ou códigos à inscrição e inclui recursos de sorteio. Já a certificação conecta a presença registrada à geração autenticada do PDF, à consulta, ao download e à verificação pelo sistema.
+
+O acervo reúne materiais e comunicação institucional, contribuindo para preservar e compartilhar o conhecimento produzido nos eventos. Essas seis frentes não são iniciativas isoladas: elas compõem três grandes ambientes de trabalho, o portal institucional, a interação com o público e a gestão administrativa.
+
+Uma camada adicional de inteligência artificial, com o assistente e o RAOL, foi desenvolvida para apoiar a gestão e facilitar a interação com a interface, inclusive por voz. O valor está justamente na conexão entre essas capacidades. E essa estrutura também permite explorar novas formas de interação e ampliar o acesso ao conhecimento.
