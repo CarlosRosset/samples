@@ -1,0 +1,11 @@
+Essa evolução foi construída por etapas, ao longo de uma trajetória que começou em dezembro de 2025. Naquele período, foram realizados os levantamentos de identidade visual, domínio e infraestrutura, estabelecendo as bases digitais necessárias para o desenvolvimento da solução.
+
+Em março de 2026, avançamos com a primeira versão funcional do sistema de certificados, a configuração dos canais de e-mail e SMS e a evolução dos mecanismos de cadastro e validação dos contatos.
+
+O dia 6 de abril marcou a implementação documentada da geração de certificados sob demanda e a transição do fluxo anterior. E, no dia 15 de abril, segundo o registro retrospectivo, ocorreu o primeiro evento gerido de ponta a ponta pelo sistema — um marco da nova estrutura de gestão.
+
+Entre abril e setembro, avançou a integração de voz, e, em 3 de setembro, foi registrada a denominação oficial do RAOL, nossa tecnologia de interação contextual com a interface.
+
+De outubro a dezembro, a trajetória ganhou novos elementos: a Corujinha da PGM, os experimentos com suas expressões e animações, a organização de materiais e registros dos eventos, o levantamento dos indicadores em 25 de novembro e a preparação desta retrospectiva.
+
+Cada etapa representa um avanço documentado de desenvolvimento ou operação. Hoje, celebramos essa trajetória e as possibilidades que ela abre. O resultado dessas etapas não é apenas um site: é uma estrutura de serviços que trabalham em conjunto.
