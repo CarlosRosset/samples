@@ -1,0 +1,7 @@
+Para compreender a dimensão dessa transformação, vale observar como os processos funcionavam antes e como estão estruturados agora.
+
+Antes, parte das informações era coletada em listas de presença manuscritas e formulários separados. Isso exigia conferências, conciliações e trabalho manual para organizar dados e preparar certificados, que, conforme o relato de origem, podiam levar de dois a três meses. Uma mesma pessoa podia aparecer com nomes incompletos ou endereços de e-mail diferentes, dificultando a identificação de cadastros anteriores e o acompanhamento da participação.
+
+A transformação conectou esses processos em um mesmo ambiente. Hoje, cadastro e inscrições são integrados, a normalização do CPF e a checagem de registros anteriores melhoram a consistência cadastral, e a presença pode ser validada por QR Code e códigos vinculados à inscrição. O portal centraliza a divulgação, os materiais e a comunicação, enquanto os registros digitais permitem consultar indicadores e verificar certificados.
+
+O propósito foi facilitar o trabalho da equipe e oferecer uma experiência mais organizada às pessoas atendidas, com menos etapas dispersas e mais rastreabilidade. Entre essas mudanças, a certificação é uma das entregas mais emblemáticas.
