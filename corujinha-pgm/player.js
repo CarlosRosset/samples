@@ -1,0 +1,59 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const manifest={
+idle_01:{files:['assets/idle_01.webp'],hash:'8754d34be8869a9798de16bf781427b409115f347d32dda603ccdc315f84fbe7',bytes:2109148},
+idle_02:{files:['assets/idle_02.webp'],hash:'d704b44e525c98b0465105323e4cfaf0836b8daa2e36701c1d2fc7da4220bd1d',bytes:2551538},
+idle_03:{files:['assets/idle_03.webp'],hash:'c7231a74c4e27be1e03c80d7c7a7bc8af95c433fab4c72a5a6beebb25dff5c5f',bytes:1776904},
+speaking_01:{files:['assets/speaking_01.part0','assets/speaking_01.part1'],hash:'1c14705b3e6b79fb27ad5d0eb7c47d27d0ac04c48a899e5a7c4ef0e84c9c2756',bytes:3594128},
+speaking_02:{files:['assets/speaking_02.part0','assets/speaking_02.part1'],hash:'bcb14c637b433e96ad50ed763d3cb4d445cef255b6d5e532541265e0354c8730',bytes:3415808},
+speaking_03:{files:['assets/speaking_03.part0','assets/speaking_03.part1'],hash:'e951d988615a60c10942b743ecb8ad169c078aa64aaef47c3e5effc6c849fb6d',bytes:3496796}
+};
+const ctx=$('avatar').getContext('2d',{alpha:true});
+const decoded={},bags={idle:[],speaking:[]},last={idle:null,speaking:null};
+let requested='idle',active='idle',mode='random',current=null,index=-1,cycle=0,stateCycles=0,start=0,paused=false,pausedAt=0,ready=false;
+const label=s=>s==='idle'?'Repouso':'Falando';
+const ascii=(u,p,n)=>String.fromCharCode(...u.subarray(p,p+n));
+const u24=(u,p)=>u[p]|u[p+1]<<8|u[p+2]<<16;
+async function imageFrom(blob){
+ if(typeof createImageBitmap==='function'){try{return await createImageBitmap(blob)}catch(e){/* fallback */}}
+ const url=URL.createObjectURL(blob);try{const img=new Image();img.src=url;await img.decode();return img}finally{URL.revokeObjectURL(url)}
+}
+async function loadAsset(name,m){
+ const chunks=await Promise.all(m.files.map(async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' HTTP '+r.status);return new Uint8Array(await r.arrayBuffer())}));
+ const u=new Uint8Array(chunks.reduce((s,b)=>s+b.length,0));let at=0;for(const b of chunks){u.set(b,at);at+=b.length}
+ if(u.length!==m.bytes)throw Error(name+': tamanho divergente');
+ if(!globalThis.crypto?.subtle)throw Error('Abra esta bancada por HTTPS ou localhost para verificar SHA-256.');
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',u)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(hash!==m.hash)throw Error(name+': SHA-256 divergente');
+ if(ascii(u,0,4)!=='RIFF'||ascii(u,8,4)!=='WEBP')throw Error(name+': WebP inválido');
+ const dv=new DataView(u.buffer),frames=[];let total=0,w=0,h=0,loop=-1;
+ for(let p=12;p+8<=u.length;){const tag=ascii(u,p,4),size=dv.getUint32(p+4,true),d=p+8,end=d+size;if(end>u.length)throw Error('Chunk truncado');
+ if(tag==='VP8X'){w=u24(u,d+4)+1;h=u24(u,d+7)+1}
+ if(tag==='ANIM'){loop=dv.getUint16(d+4,true)}
+ if(tag==='ANMF'){
+  if(size<24||u[d+15]!==2||ascii(u,d+16,4)!=='VP8L')throw Error(name+': quadro não suportado nesta bancada lossless');
+  const x=u24(u,d)*2,y=u24(u,d+3)*2,fw=u24(u,d+6)+1,fh=u24(u,d+9)+1,ms=u24(u,d+12);
+  if(x+fw>512||y+fh>512||ms<1)throw Error('Geometria/duração inválida');
+  const sub=u.subarray(d+16,end),riff=new Uint8Array(12+sub.length);riff.set([82,73,70,70],0);new DataView(riff.buffer).setUint32(4,4+sub.length,true);riff.set([87,69,66,80],8);riff.set(sub,12);
+  const image=await imageFrom(new Blob([riff],{type:'image/webp'}));if(image.width!==fw||image.height!==fh)throw Error('Dimensão de subquadro divergente');
+  frames.push({x,y,w:fw,h:fh,ms,end:total+ms,image});total+=ms;
+ }p=end+(size&1)}
+ if(w!==512||h!==512||frames.length!==24||total!==2000||loop!==0)throw Error(name+': ficha técnica divergente');
+ return {frames,total};
+}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function pick(s){if(mode!=='random')return mode;let b=bags[s];if(!b.length){b=shuffle(['01','02','03']);if(b[0]===last[s])[b[0],b[1]]=[b[1],b[0]];bags[s]=b}if(b[0]===last[s]&&b.length>1)[b[0],b[1]]=[b[1],b[0]];if(b[0]===last[s]){bags[s]=shuffle(['01','02','03'].filter(n=>n!==last[s]));b=bags[s]}return b.shift()}
+function drawFrame(n){if(n<index){ctx.clearRect(0,0,512,512);index=-1}for(let i=index+1;i<=n;i++){const f=decoded[current].frames[i];ctx.clearRect(f.x,f.y,f.w,f.h);ctx.drawImage(f.image,f.x,f.y)}index=n;$('frame').textContent=String(n+1).padStart(2,'0')+'/24'}
+function updateButtons(){$('idle').classList.toggle('active',requested==='idle');$('speaking').classList.toggle('active',requested==='speaking');$('idle').setAttribute('aria-pressed',requested==='idle');$('speaking').setAttribute('aria-pressed',requested==='speaking')}
+function log(reason){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('small');a.textContent='#'+cycle+' · '+current;b.textContent=reason;li.append(a,b);$('log').prepend(li);while($('log').children.length>15)$('log').lastChild.remove()}
+function begin(now,reason){if(active!==requested){active=requested;stateCycles=0}const variant=pick(active);last[active]=variant;current=active+'_'+variant;cycle++;stateCycles++;start=now;index=-1;ctx.clearRect(0,0,512,512);drawFrame(0);$('state').textContent=label(active);$('file').textContent=current+'.webp';$('behavior').textContent=({'01':'Piscada simples','02':'Piscada dupla','03':'Sem piscada'})[variant];$('cycle').textContent=cycle;$('elapsed').textContent='0,00 s';$('progress').value=0;$('pending').textContent='';log(reason);updateButtons();if(paused)pausedAt=now}
+function request(s){if(!ready)return;requested=s;updateButtons();if($('transition').value==='immediate')begin(performance.now(),'Troca imediata');else $('pending').textContent='Próximo ciclo: '+label(requested)+(mode==='random'?' · sorteio':' · '+mode)}
+function tick(now){if(ready&&!paused){let elapsed=Math.max(0,now-start);if(elapsed>=2000){if($('auto').checked&&requested===active&&stateCycles>=3){requested=active==='idle'?'speaking':'idle';updateButtons()}begin(now,'Fim do ciclo');elapsed=0}const n=decoded[current].frames.findIndex(f=>elapsed<f.end);if(n>=0&&n!==index)drawFrame(n);$('elapsed').textContent=(elapsed/1000).toFixed(2).replace('.',',')+' s';$('progress').value=elapsed}requestAnimationFrame(tick)}
+$('idle').onclick=()=>request('idle');$('speaking').onclick=()=>request('speaking');
+$('variant').onchange=()=>{mode=$('variant').value;request(requested)};
+$('next').onclick=()=>{if(ready)begin(performance.now(),'Avanço manual')};
+$('pause').onclick=()=>{if(!ready)return;if(!paused){paused=true;pausedAt=performance.now();$('pause').textContent='Continuar'}else{start+=performance.now()-pausedAt;paused=false;$('pause').textContent='Pausar'}};
+$('size').oninput=()=>{$('stage').style.setProperty('--avatar-size',$('size').value+'px');$('sizeText').textContent=$('size').value};
+$('bg').onchange=()=>{$('stage').dataset.bg=$('bg').value};
+$('theme').onclick=()=>document.body.classList.toggle('dark');
+(async()=>{try{let n=0;for(const [name,m] of Object.entries(manifest)){$('status').textContent='Verificando '+name+'… ('+n+'/6)';decoded[name]=await loadAsset(name,m);n++}$('status').textContent='6/6 arquivos verificados por SHA-256 · 24 quadros por animação';ready=true;for(const id of ['idle','speaking','variant','auto','pause','next'])$(id).disabled=false;begin(performance.now(),'Início');requestAnimationFrame(tick)}catch(e){$('state').textContent='Falha de carregamento';$('status').textContent=e.message;console.error(e)}})();
