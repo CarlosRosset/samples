@@ -6,12 +6,19 @@ idle_02:{files:['assets/idle_02.webp'],hash:'d704b44e525c98b0465105323e4cfaf0836
 idle_03:{files:['assets/idle_03.webp'],hash:'c7231a74c4e27be1e03c80d7c7a7bc8af95c433fab4c72a5a6beebb25dff5c5f',bytes:1776904},
 speaking_01:{files:['assets/speaking_01.part0','assets/speaking_01.part1'],hash:'1c14705b3e6b79fb27ad5d0eb7c47d27d0ac04c48a899e5a7c4ef0e84c9c2756',bytes:3594128},
 speaking_02:{files:['assets/speaking_02.part0','assets/speaking_02.part1'],hash:'bcb14c637b433e96ad50ed763d3cb4d445cef255b6d5e532541265e0354c8730',bytes:3415808},
-speaking_03:{files:['assets/speaking_03.part0','assets/speaking_03.part1'],hash:'e951d988615a60c10942b743ecb8ad169c078aa64aaef47c3e5effc6c849fb6d',bytes:3496796}
+speaking_03:{files:['assets/speaking_03.part0','assets/speaking_03.part1'],hash:'e951d988615a60c10942b743ecb8ad169c078aa64aaef47c3e5effc6c849fb6d',bytes:3496796},
+listening_01:{"files":["assets/listening_01.part0","assets/listening_01.part1","assets/listening_01.part2","assets/listening_01.part3","assets/listening_01.part4","assets/listening_01.part5","assets/listening_01.part6"],"hash":"86601fae0db80bea8d60a0f3a37440e7f3fce27e7ad32acca4258511da0380fc","bytes":4787006},
+listening_02:{"files":["assets/listening_02.part0","assets/listening_02.part1","assets/listening_02.part2","assets/listening_02.part3","assets/listening_02.part4","assets/listening_02.part5","assets/listening_02.part6","assets/listening_02.part7"],"hash":"743dff60eedcbdd2010399338a34527b99e56e1c8bdb162d0f8cfac559c05512","bytes":5712336},
+listening_03:{"files":["assets/listening_03.part0","assets/listening_03.part1","assets/listening_03.part2","assets/listening_03.part3","assets/listening_03.part4","assets/listening_03.part5","assets/listening_03.part6","assets/listening_03.part7","assets/listening_03.part8","assets/listening_03.part9"],"hash":"8e078aaffd20269e8505adc7d88776cb9781c9a2ef2720cefe84a33a569bd4c2","bytes":6901964}
 };
 const ctx=$('avatar').getContext('2d',{alpha:true});
-const decoded={},bags={idle:[],speaking:[]},last={idle:null,speaking:null};
-let requested='idle',active='idle',mode='random',current=null,index=-1,cycle=0,stateCycles=0,start=0,paused=false,pausedAt=0,ready=false;
-const label=s=>s==='idle'?'Repouso':'Falando';
+const states=['idle','speaking','listening'];
+const decoded={},bags={idle:[],speaking:[],listening:[]},last={idle:null,speaking:null,listening:null};
+let requested='listening',active='listening',mode='02',current=null,index=-1,cycle=0,stateCycles=0,start=0,paused=false,pausedAt=0,ready=false;
+const labels={idle:'Repouso',speaking:'Falando',listening:'Escutando'};
+const label=s=>labels[s];
+const blinkLabels={'01':'Piscada simples','02':'Piscada dupla','03':'Sem piscada'};
+const variantLabels={idle:blinkLabels,speaking:blinkLabels,listening:{'01':'Inclinação afirmativa A (14°)','02':'Inclinação afirmativa B (oposta)','03':'Concordância frontal'}};
 const ascii=(u,p,n)=>String.fromCharCode(...u.subarray(p,p+n));
 const u24=(u,p)=>u[p]|u[p+1]<<8|u[p+2]<<16;
 async function imageFrom(blob){
@@ -31,29 +38,30 @@ async function loadAsset(name,m){
  if(tag==='VP8X'){w=u24(u,d+4)+1;h=u24(u,d+7)+1}
  if(tag==='ANIM'){loop=dv.getUint16(d+4,true)}
  if(tag==='ANMF'){
-  if(size<24||u[d+15]!==2||ascii(u,d+16,4)!=='VP8L')throw Error(name+': quadro não suportado nesta bancada lossless');
+  if(size<24||(u[d+15]!==2&&u[d+15]!==3)||ascii(u,d+16,4)!=='VP8L')throw Error(name+': quadro não suportado nesta bancada lossless');
   const x=u24(u,d)*2,y=u24(u,d+3)*2,fw=u24(u,d+6)+1,fh=u24(u,d+9)+1,ms=u24(u,d+12);
   if(x+fw>512||y+fh>512||ms<1)throw Error('Geometria/duração inválida');
   const sub=u.subarray(d+16,end),riff=new Uint8Array(12+sub.length);riff.set([82,73,70,70],0);new DataView(riff.buffer).setUint32(4,4+sub.length,true);riff.set([87,69,66,80],8);riff.set(sub,12);
   const image=await imageFrom(new Blob([riff],{type:'image/webp'}));if(image.width!==fw||image.height!==fh)throw Error('Dimensão de subquadro divergente');
-  frames.push({x,y,w:fw,h:fh,ms,end:total+ms,image});total+=ms;
+  frames.push({x,y,w:fw,h:fh,ms,end:total+ms,image,dispose:Boolean(u[d+15]&1)});total+=ms;
  }p=end+(size&1)}
  if(w!==512||h!==512||frames.length!==24||total!==2000||loop!==0)throw Error(name+': ficha técnica divergente');
  return {frames,total};
 }
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 function pick(s){if(mode!=='random')return mode;let b=bags[s];if(!b.length){b=shuffle(['01','02','03']);if(b[0]===last[s])[b[0],b[1]]=[b[1],b[0]];bags[s]=b}if(b[0]===last[s]&&b.length>1)[b[0],b[1]]=[b[1],b[0]];if(b[0]===last[s]){bags[s]=shuffle(['01','02','03'].filter(n=>n!==last[s]));b=bags[s]}return b.shift()}
-function drawFrame(n){if(n<index){ctx.clearRect(0,0,512,512);index=-1}for(let i=index+1;i<=n;i++){const f=decoded[current].frames[i];ctx.clearRect(f.x,f.y,f.w,f.h);ctx.drawImage(f.image,f.x,f.y)}index=n;$('frame').textContent=String(n+1).padStart(2,'0')+'/24'}
-function updateButtons(){$('idle').classList.toggle('active',requested==='idle');$('speaking').classList.toggle('active',requested==='speaking');$('idle').setAttribute('aria-pressed',requested==='idle');$('speaking').setAttribute('aria-pressed',requested==='speaking')}
+function drawFrame(n){if(n<index){ctx.clearRect(0,0,512,512);index=-1}for(let i=index+1;i<=n;i++){const frames=decoded[current].frames,f=frames[i];if(i>0&&frames[i-1].dispose){const prev=frames[i-1];ctx.clearRect(prev.x,prev.y,prev.w,prev.h)}ctx.clearRect(f.x,f.y,f.w,f.h);ctx.drawImage(f.image,f.x,f.y)}index=n;$('frame').textContent=String(n+1).padStart(2,'0')+'/24'}
+function updateButtons(){for(const s of states){$(s).classList.toggle('active',requested===s);$(s).setAttribute('aria-pressed',requested===s)}for(const o of $('variant').options){if(o.value!=='random')o.textContent=o.value+' — '+variantLabels[requested][o.value]}$('variant').value=mode}
 function log(reason){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('small');a.textContent='#'+cycle+' · '+current;b.textContent=reason;li.append(a,b);$('log').prepend(li);while($('log').children.length>15)$('log').lastChild.remove()}
-function begin(now,reason){if(active!==requested){active=requested;stateCycles=0}const variant=pick(active);last[active]=variant;current=active+'_'+variant;cycle++;stateCycles++;start=now;index=-1;ctx.clearRect(0,0,512,512);drawFrame(0);$('state').textContent=label(active);$('file').textContent=current+'.webp';$('behavior').textContent=({'01':'Piscada simples','02':'Piscada dupla','03':'Sem piscada'})[variant];$('cycle').textContent=cycle;$('elapsed').textContent='0,00 s';$('progress').value=0;$('pending').textContent='';log(reason);updateButtons();if(paused)pausedAt=now}
+function begin(now,reason){if(active!==requested){active=requested;stateCycles=0}const variant=pick(active);last[active]=variant;current=active+'_'+variant;cycle++;stateCycles++;start=now;index=-1;ctx.clearRect(0,0,512,512);drawFrame(0);$('state').textContent=label(active);$('file').textContent=current+'.webp';$('behavior').textContent=variantLabels[active][variant];$('cycle').textContent=cycle;$('elapsed').textContent='0,00 s';$('progress').value=0;$('pending').textContent='';log(reason);updateButtons();if(paused)pausedAt=now}
 function request(s){if(!ready)return;requested=s;updateButtons();if($('transition').value==='immediate')begin(performance.now(),'Troca imediata');else $('pending').textContent='Próximo ciclo: '+label(requested)+(mode==='random'?' · sorteio':' · '+mode)}
-function tick(now){if(ready&&!paused){let elapsed=Math.max(0,now-start);if(elapsed>=2000){if($('auto').checked&&requested===active&&stateCycles>=3){requested=active==='idle'?'speaking':'idle';updateButtons()}begin(now,'Fim do ciclo');elapsed=0}const n=decoded[current].frames.findIndex(f=>elapsed<f.end);if(n>=0&&n!==index)drawFrame(n);$('elapsed').textContent=(elapsed/1000).toFixed(2).replace('.',',')+' s';$('progress').value=elapsed}requestAnimationFrame(tick)}
-$('idle').onclick=()=>request('idle');$('speaking').onclick=()=>request('speaking');
+function tick(now){if(ready&&!paused){let elapsed=Math.max(0,now-start);if(elapsed>=2000){if($('auto').checked&&requested===active&&stateCycles>=3){requested=states[(states.indexOf(active)+1)%states.length];updateButtons()}begin(now,'Fim do ciclo');elapsed=0}const n=decoded[current].frames.findIndex(f=>elapsed<f.end);if(n>=0&&n!==index)drawFrame(n);$('elapsed').textContent=(elapsed/1000).toFixed(2).replace('.',',')+' s';$('progress').value=elapsed}requestAnimationFrame(tick)}
+for(const s of states)$(s).onclick=()=>request(s);
 $('variant').onchange=()=>{mode=$('variant').value;request(requested)};
 $('next').onclick=()=>{if(ready)begin(performance.now(),'Avanço manual')};
 $('pause').onclick=()=>{if(!ready)return;if(!paused){paused=true;pausedAt=performance.now();$('pause').textContent='Continuar'}else{start+=performance.now()-pausedAt;paused=false;$('pause').textContent='Pausar'}};
 $('size').oninput=()=>{$('stage').style.setProperty('--avatar-size',$('size').value+'px');$('sizeText').textContent=$('size').value};
 $('bg').onchange=()=>{$('stage').dataset.bg=$('bg').value};
 $('theme').onclick=()=>document.body.classList.toggle('dark');
-(async()=>{try{let n=0;for(const [name,m] of Object.entries(manifest)){$('status').textContent='Verificando '+name+'… ('+n+'/6)';decoded[name]=await loadAsset(name,m);n++}$('status').textContent='6/6 arquivos verificados por SHA-256 · 24 quadros por animação';ready=true;for(const id of ['idle','speaking','variant','auto','pause','next'])$(id).disabled=false;begin(performance.now(),'Início');requestAnimationFrame(tick)}catch(e){$('state').textContent='Falha de carregamento';$('status').textContent=e.message;console.error(e)}})();
+(async()=>{try{let n=0;const entries=Object.entries(manifest),total=entries.length;for(const [name,m] of entries){$('status').textContent='Verificando '+name+'… ('+n+'/'+total+')';decoded[name]=await loadAsset(name,m);n++}$('status').textContent=total+'/'+total+' arquivos verificados por SHA-256 · 24 quadros por animação';ready=true;for(const id of ['idle','speaking','listening','variant','auto','pause','next'])$(id).disabled=false;begin(performance.now(),'Início');requestAnimationFrame(tick)}catch(e){$('state').textContent='Falha de carregamento';$('status').textContent=e.message;console.error(e)}})();
+
