@@ -1,5 +1,17 @@
 # Corujinha PGM — bancada estática v1.3
 
+## Autoridade documental e histórico
+
+Esta pasta é uma bancada de distribuição e apresentação dos ativos homologados. O acervo de produção do projeto no Google Drive é a fonte canônica para identidade visual, metodologia, insumos, auditorias, aprovação e catálogo de ativos vigentes. Este README é documentação técnica de execução da publicação; não é um manual independente de criação de novos movimentos. Não promover uma imagem ou movimento histórico a vigente sem homologação e atualização do catálogo de origem.
+
+Histórico da mesma bancada (horário de Brasília):
+- [v1.0 — 15/12/2026, 10h23](https://github.com/CarlosRosset/samples/commit/1e5bdd87ca7887d889ea14bc1bcf40494d151594): seis movimentos anteriores.
+- [v1.1 — 23/12/2026, 17h37](https://github.com/CarlosRosset/samples/commit/99715d8582d69a88460ca3a9706c9f25096e26d9): Listening atualizado.
+- [v1.2 — 23/12/2026, 22h44](https://github.com/CarlosRosset/samples/commit/2525bb195c08951f90d473e3c8ea72a9eba8450e): Speaking atualizado.
+- [v1.3 — 24/12/2026, 00h08](https://github.com/CarlosRosset/samples/commit/948d4c209b965fd38229d28cb296050527babe48): Idle atualizado, nove variações homologadas.
+
+As versões anteriores ficam rastreáveis pelo histórico de commits; não são bancadas concorrentes. Esta consolidação documental de 24/12 não altera a versão v1.3, os arquivos de mídia, o manifesto ou o player.
+
 ## Execução
 Abrir index.html via HTTPS (GitHub Pages) ou servidor localhost. Sem backend, áudio, LiveKit ou IA em tempo real. Nove animações: três variantes Idle homologadas, três variantes Listening homologadas e três variantes Speaking homologadas. A abertura padrão é Listening 02.
 
