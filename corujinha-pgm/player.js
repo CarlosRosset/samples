@@ -4,9 +4,9 @@ const manifest={
 idle_01:{files:['assets/idle_01.webp'],hash:'8754d34be8869a9798de16bf781427b409115f347d32dda603ccdc315f84fbe7',bytes:2109148},
 idle_02:{files:['assets/idle_02.webp'],hash:'d704b44e525c98b0465105323e4cfaf0836b8daa2e36701c1d2fc7da4220bd1d',bytes:2551538},
 idle_03:{files:['assets/idle_03.webp'],hash:'c7231a74c4e27be1e03c80d7c7a7bc8af95c433fab4c72a5a6beebb25dff5c5f',bytes:1776904},
-speaking_01:{files:['assets/speaking_01.part0','assets/speaking_01.part1'],hash:'1c14705b3e6b79fb27ad5d0eb7c47d27d0ac04c48a899e5a7c4ef0e84c9c2756',bytes:3594128},
-speaking_02:{files:['assets/speaking_02.part0','assets/speaking_02.part1'],hash:'bcb14c637b433e96ad50ed763d3cb4d445cef255b6d5e532541265e0354c8730',bytes:3415808},
-speaking_03:{files:['assets/speaking_03.part0','assets/speaking_03.part1'],hash:'e951d988615a60c10942b743ecb8ad169c078aa64aaef47c3e5effc6c849fb6d',bytes:3496796},
+speaking_01:{"files":["assets/speaking_01_v03.part0","assets/speaking_01_v03.part1","assets/speaking_01_v03.part2","assets/speaking_01_v03.part3","assets/speaking_01_v03.part4","assets/speaking_01_v03.part5","assets/speaking_01_v03.part6","assets/speaking_01_v03.part7"],"hash":"68889e49831183a9d84a10608d1927c85b1094dd6371407090b885fc3c04dfaf","bytes":5745072},
+speaking_02:{"files":["assets/speaking_02_v02.part0","assets/speaking_02_v02.part1","assets/speaking_02_v02.part2","assets/speaking_02_v02.part3","assets/speaking_02_v02.part4","assets/speaking_02_v02.part5","assets/speaking_02_v02.part6","assets/speaking_02_v02.part7"],"hash":"13d69746241ffb9e08a46b194e85171ed65359e185e065af6898fb5e2b44a6bf","bytes":5754064},
+speaking_03:{"files":["assets/speaking_03_v02.part0","assets/speaking_03_v02.part1","assets/speaking_03_v02.part2","assets/speaking_03_v02.part3","assets/speaking_03_v02.part4","assets/speaking_03_v02.part5","assets/speaking_03_v02.part6","assets/speaking_03_v02.part7"],"hash":"854549330d7fb15c9e74c8f222867c32851b37966183c6ddd00c6e12dab14ab8","bytes":5559984},
 listening_01:{"files":["assets/listening_01.part0","assets/listening_01.part1","assets/listening_01.part2","assets/listening_01.part3","assets/listening_01.part4","assets/listening_01.part5","assets/listening_01.part6"],"hash":"86601fae0db80bea8d60a0f3a37440e7f3fce27e7ad32acca4258511da0380fc","bytes":4787006},
 listening_02:{"files":["assets/listening_02.part0","assets/listening_02.part1","assets/listening_02.part2","assets/listening_02.part3","assets/listening_02.part4","assets/listening_02.part5","assets/listening_02.part6","assets/listening_02.part7"],"hash":"743dff60eedcbdd2010399338a34527b99e56e1c8bdb162d0f8cfac559c05512","bytes":5712336},
 listening_03:{"files":["assets/listening_03.part0","assets/listening_03.part1","assets/listening_03.part2","assets/listening_03.part3","assets/listening_03.part4","assets/listening_03.part5","assets/listening_03.part6","assets/listening_03.part7","assets/listening_03.part8","assets/listening_03.part9"],"hash":"8e078aaffd20269e8505adc7d88776cb9781c9a2ef2720cefe84a33a569bd4c2","bytes":6901964}
@@ -18,7 +18,7 @@ let requested='listening',active='listening',mode='02',current=null,index=-1,cyc
 const labels={idle:'Repouso',speaking:'Falando',listening:'Escutando'};
 const label=s=>labels[s];
 const blinkLabels={'01':'Piscada simples','02':'Piscada dupla','03':'Sem piscada'};
-const variantLabels={idle:blinkLabels,speaking:blinkLabels,listening:{'01':'Inclinação afirmativa A (14°)','02':'Inclinação afirmativa B (oposta)','03':'Concordância frontal'}};
+const variantLabels={idle:blinkLabels,speaking:{'01':'Fala frontal acolhedora','02':'Fala explicativa','03':'Fala enfática e afirmativa'},listening:{'01':'Inclinação afirmativa A (14°)','02':'Inclinação afirmativa B (oposta)','03':'Concordância frontal'}};
 const ascii=(u,p,n)=>String.fromCharCode(...u.subarray(p,p+n));
 const u24=(u,p)=>u[p]|u[p+1]<<8|u[p+2]<<16;
 async function imageFrom(blob){
