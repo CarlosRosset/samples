@@ -1,9 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const manifest={
-idle_01:{files:['assets/idle_01.webp'],hash:'8754d34be8869a9798de16bf781427b409115f347d32dda603ccdc315f84fbe7',bytes:2109148},
-idle_02:{files:['assets/idle_02.webp'],hash:'d704b44e525c98b0465105323e4cfaf0836b8daa2e36701c1d2fc7da4220bd1d',bytes:2551538},
-idle_03:{files:['assets/idle_03.webp'],hash:'c7231a74c4e27be1e03c80d7c7a7bc8af95c433fab4c72a5a6beebb25dff5c5f',bytes:1776904},
+idle_01:{"files":["assets/idle_01_v02.part0","assets/idle_01_v02.part1","assets/idle_01_v02.part2","assets/idle_01_v02.part3","assets/idle_01_v02.part4","assets/idle_01_v02.part5","assets/idle_01_v02.part6","assets/idle_01_v02.part7"],"hash":"b851f00c9a57dfe18006ebdd37e1dd3be791a3e4d33157fed52e344f955eeea8","bytes":5762110},
+idle_02:{"files":["assets/idle_02_v02.part0","assets/idle_02_v02.part1","assets/idle_02_v02.part2","assets/idle_02_v02.part3","assets/idle_02_v02.part4","assets/idle_02_v02.part5","assets/idle_02_v02.part6","assets/idle_02_v02.part7"],"hash":"d05f10bd61e19d375447876286ee0217dada386695bf7f9621a6815a221c445b","bytes":5759170},
+idle_03:{"files":["assets/idle_03_v02.part0","assets/idle_03_v02.part1","assets/idle_03_v02.part2","assets/idle_03_v02.part3","assets/idle_03_v02.part4","assets/idle_03_v02.part5","assets/idle_03_v02.part6","assets/idle_03_v02.part7"],"hash":"c86bdb3a145ddfc054e0e4cc5fea7e144e719077e88d5e8ca0232d6775948b42","bytes":5776948},
 speaking_01:{"files":["assets/speaking_01_v03.part0","assets/speaking_01_v03.part1","assets/speaking_01_v03.part2","assets/speaking_01_v03.part3","assets/speaking_01_v03.part4","assets/speaking_01_v03.part5","assets/speaking_01_v03.part6","assets/speaking_01_v03.part7"],"hash":"68889e49831183a9d84a10608d1927c85b1094dd6371407090b885fc3c04dfaf","bytes":5745072},
 speaking_02:{"files":["assets/speaking_02_v02.part0","assets/speaking_02_v02.part1","assets/speaking_02_v02.part2","assets/speaking_02_v02.part3","assets/speaking_02_v02.part4","assets/speaking_02_v02.part5","assets/speaking_02_v02.part6","assets/speaking_02_v02.part7"],"hash":"13d69746241ffb9e08a46b194e85171ed65359e185e065af6898fb5e2b44a6bf","bytes":5754064},
 speaking_03:{"files":["assets/speaking_03_v02.part0","assets/speaking_03_v02.part1","assets/speaking_03_v02.part2","assets/speaking_03_v02.part3","assets/speaking_03_v02.part4","assets/speaking_03_v02.part5","assets/speaking_03_v02.part6","assets/speaking_03_v02.part7"],"hash":"854549330d7fb15c9e74c8f222867c32851b37966183c6ddd00c6e12dab14ab8","bytes":5559984},
@@ -17,7 +17,7 @@ const decoded={},bags={idle:[],speaking:[],listening:[]},last={idle:null,speakin
 let requested='listening',active='listening',mode='02',current=null,index=-1,cycle=0,stateCycles=0,start=0,paused=false,pausedAt=0,ready=false;
 const labels={idle:'Repouso',speaking:'Falando',listening:'Escutando'};
 const label=s=>labels[s];
-const blinkLabels={'01':'Piscada simples','02':'Piscada dupla','03':'Sem piscada'};
+const blinkLabels={'01':'Repouso sereno · piscada simples','02':'Repouso espontâneo · piscadas distintas','03':'Repouso sustentado · sem piscada'};
 const variantLabels={idle:blinkLabels,speaking:{'01':'Fala frontal acolhedora','02':'Fala explicativa','03':'Fala enfática e afirmativa'},listening:{'01':'Inclinação afirmativa A (14°)','02':'Inclinação afirmativa B (oposta)','03':'Concordância frontal'}};
 const ascii=(u,p,n)=>String.fromCharCode(...u.subarray(p,p+n));
 const u24=(u,p)=>u[p]|u[p+1]<<8|u[p+2]<<16;
