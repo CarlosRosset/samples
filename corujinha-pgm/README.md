@@ -12,6 +12,17 @@ Histórico da mesma bancada (horário de Brasília):
 
 As versões anteriores ficam rastreáveis pelo histórico de commits; não são bancadas concorrentes. Esta consolidação documental de 24/12 não altera a versão v1.3, os arquivos de mídia, o manifesto ou o player.
 
+## Origem do avatar e separação de projetos (24/12/2026)
+
+O Zoológico Pet Gordinho é uma família/catálogo matriz reutilizável: seleciona-se um pet e personaliza-se para outro órgão, instituição ou público. Este diretório é exclusivamente o **Avatar PGM Corujinha**, derivado da seleção e personalização da Corujinha para a Procuradoria-Geral do Município e seu Centro de Estudos. Seu PNG mestre, identidade e homologações são específicos da PGM: não substituem as matrizes genéricas do Zoológico e não se aplicam automaticamente a outros pets.
+
+- [Seletor do Zoológico](https://bolinho.carlosrosset.dev/zoologico/selecionar-pet.html) — projeto matriz, independente (último teste HTTP registrado: 02/12/2026).
+- [Acervo Git histórico da Corujinha PGM](https://github.com/CarlosRosset/al-pgm.org/tree/main/front-end/avatar_corujinha_pgm) — [expressões recebidas em 23/10](https://github.com/CarlosRosset/al-pgm.org/commit/157d3ad577bba82910a4d0765175f952b5a271d1) e [Doc Zero de 24/10](https://github.com/CarlosRosset/al-pgm.org/blob/main/docs/PETAVATAR-CORUJINHA-PGM-DOC-ZERO-2026-10-24.md), experiências Idle/Speaking/Thinking de 26–27/10.
+- [Bancada experimental de outubro](https://bolinho.carlosrosset.dev/pagina/index.html) — não é a bancada vigente; último HTTP 200 registrado em 02/12/2026, não revalidado nesta revisão.
+- Dezembro: a biblioteca institucional antecedente é de 14–15/12; a nova identidade PNG da PGM foi aprovada em 15/12, e esta bancada evoluiu de v1.0 a v1.3 conforme a cronologia acima. O acervo canônico de produção no Drive registra os marcos, normas e nove ativos vigentes.
+
+A conexão entre projetos é de origem e reutilização de conhecimento, não de unificação de identidades. Não descontinuar o Zoológico nem divulgar seus documentos de produção privados. Esta revisão é somente documental, sem nova versão das animações.
+
 ## Execução
 Abrir index.html via HTTPS (GitHub Pages) ou servidor localhost. Sem backend, áudio, LiveKit ou IA em tempo real. Nove animações: três variantes Idle homologadas, três variantes Listening homologadas e três variantes Speaking homologadas. A abertura padrão é Listening 02.
 
